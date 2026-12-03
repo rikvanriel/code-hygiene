@@ -73,6 +73,7 @@ Verification before push: `./scripts/check-hygiene.sh HEAD` + `./scripts/install
 ## Comment quality
 
 - WHY not WHAT. 50-word paragraph soft cap. One source at definition, not header/prototype.
+- Answer the reader's question in the caller's words — concrete verbs (match, guess, fall back), not machinery nouns (preference, narrowing, count answer).
 - Subtle logic (locking, ordering, lifetime, invariant, barrier pairing, ownership transfer, validation decision) MUST have WHY: who serializes, what can race, what pairs where, why safe here.
 - Comment contradicted by diff → rewrite in same diff. Stale worse than none.
 - Public-only context — no private mounts, no "like our fix in other-repo".

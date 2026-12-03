@@ -67,6 +67,10 @@ Per `upstream-hygiene`: no private infra, no internal mount paths, no "this is l
 
 Removing a long-wrong comment mixed with logic change inflates diff. Do: separate commit "Remove stale comment — no behavior change" or fold only when that stale comment explains logic you are changing now.
 
+### GC-26 — Answer the reader's question in the caller's words
+
+A comment on selection/fallback logic opens with the decision as the caller would ask it ("which overload does this call join?"), answered in concrete verbs — *match, guess, fall back* — not the machinery's nouns (*preference, narrowing, count answer*). Test: hide the code; if the comment only parses once you know the implementation's terms, rewrite it in the call site's terms. The fallback branch names what is unknown and what is used instead — never "keep the X answer" without saying what X is and why it is kept.
+
 ## Anti-patterns
 
 | Bad | What to do |
