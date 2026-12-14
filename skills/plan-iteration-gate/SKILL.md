@@ -1,131 +1,250 @@
 ---
 name: plan-iteration-gate
-description: "Use when refining a draft plan, stuck iterating, or deciding whether to escalate to a human. Converges via 4Q loop."
-version: 1.2.0
+description: "Use when refining a draft plan, stuck iterating, or deciding whether to escalate to a human. Converges via 5Q loop."
+version: 1.3.1
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
   hermes:
     tags: [stuck, plan, convergence, escalation]
-    related_skills: [socratic-spec, project-discovery, self-review-gate]
+    related_skills: [socratic-spec, project-discovery, self-review-gate, change-splitting]
 ---
 
 # Plan Iteration Gate
 
-Convergent phase: from approved spec → plan.md with steps, each observable. Runs 4 questions per iteration — per latest fix (b) is "better way", not just "better split".
+Convergent phase: approved spec → plan.md, each step observable. Five questions per iteration; patch, re-ask all, loop to a clean sweep.
 
 ## Trigger
 
-Complex tasks: ≥3 steps, ambiguous, irreversible, externally visible, high-stakes, or >2 iterations expected. Skip for trivial one-liner.
+≥3 steps, ambiguous, irreversible, externally visible, high-stakes, or >2 iterations expected. Skip trivial one-liners.
 
-## Loop — 4 questions per iteration
-
-For each iteration ask in order (a)..(d). Patch plan, re-ask all. Loop till clean sweep (no finding across all 4).
+## Loop — 5 questions per iteration
 
 ### (a) What's wrong with this plan?
 
-Failure modes: tight loops, unbounded state/handled queue growth, stale handles, injected input, blind suppression (try/except pass), missing fallback, per-item cost unbounded, ambiguous ownership, irreversible without guard, no verification signal, existing workload breakage not checked.
+Failure modes: tight loops, unbounded state/queue growth, stale handles, injected input, blind suppression (try/except pass), missing fallback, unbounded per-item cost, ambiguous ownership, irreversible without guard, no verification signal, existing-workload breakage unchecked.
 
-Unstated premises are failure modes too: list what the plan assumes is true — a physical or geometric relation, an API's behaviour, a device's support, a file's format, a measurement's meaning — and verify each against source or a probe before building on it. One false premise invalidates every step that depends on it, so it is the cheapest thing on the list to check first, and it is the failure that survives the longest because everything above it looks internally consistent.
+**Unstated premises** are failure modes too: list what the plan assumes (physical/geometric relation, API behaviour, device support, file format, measurement meaning) and verify each against source or a probe **first** — cheapest check, and a false premise invalidates its dependents while everything above it still looks consistent.
 
-Automation belongs here as well: a plan that enables anything state-mutating ships it in propose/dry-run mode first, so the first run observes the target rather than acting on it, and the human sees the diff before it is applied.
+**Automation:** anything that changes state ships in observe-only (dry-run) mode first. The human sees the proposed diff before anything is applied. When a probe that was refusing a harmful behaviour is fixed, it starts log-only ("cert-only"): it records the reading and changes nothing. Turning it on is a separate step, gated on re-checking the gated field for each case/band. The log-only pass must not break the probe it rides on: if it fails, log absent/None and continue. Pin that with a test where the diagnostic raises.
+
+### Gate audit (before any plan ships)
+
+Every gate, test, and acceptance number must be able to FAIL for the reason it claims:
+
+- **Measurement test** (nothing under change to fail on): replace "fails on uncalibrated tree" with a numeric band from first principles (expected value from the stated constant/geometry) + two controls stated in advance — zero-input reads ~0, shuffled/permuted input loses the effect. Control with no possible corpus example = UNEVALUABLE, not failed. A "min-mean" selection is not zero; check its actual rate against the floor prediction. Zero control and slope share the SAME preprocessing, or the gate measures two things.
+- **Window vs artifact:** a window narrower than the artifact's spread reads ~0 while the artifact sits outside it — and a fix that spreads wider then "wins" without changing anything visible. Sweep window widths (or fit the full profile) and cross-check the number against direct observation. Disagreement means the window is wrong, not the observation. Measure at the delivered feature's actual path, not its nominal coordinate. Pin synthetic-step recovery at the delivered offsets, in both directions. Keep every default window's inner edge outside the transition: ≥ transition half-width + margin, from the transition parameter the code actually uses.
+- **Empty test:** a test passing without the dependency it exercises proves nothing (missing GUI library, `importorskip` skips). Count skips as failures; launch the real entry point before claiming the gate.
+- **Committable slice:** a flag/key with no reader, or a test whose input data nothing produces, is dead code. Merge it with the slice that wires it, or land the producer first.
+- **Magnitude first:** put the expected effect in delivered units (p50/p99) next to the noise floor. Under the floor, STOP: the arithmetic alone settles it; don't spend rounds confirming a null. After measuring, compare the MEASURED floor (on the probe's own preprocessing) with the signal. If signal-to-noise ratio (SNR) < 1, the verdict is "not resolved by this instrument" — never "effect absent". Reopening needs a more sensitive instrument, not a re-run. Turn any measured coefficient into the physical value it implies and sanity-check it. Pool only sign-consistent bands. Permutation tests must respect autocorrelation (block or circular shift, not iid shuffling).
+- **Shifted reference:** a change to time reference, clock, or calibration re-runs the downstream alignment check with the change ON, not just the new test.
+- **Closed form** catches algebra slips only; sign, direction, and reference point come from a measurement.
+- **Inherited item** (AI list, stale plan, chat summary) has no owner or definition: search tree/plans/skills for its exact terms; zero matches → drop it and ask the owner. Never plan around a guessed definition.
+- **STOP probe = record, not code:** nothing consumes it → don't commit it (a footage pin locks the instrument's limitation into the suite). Archive it outside the repo next to the plan; numbers + verdict go in the plan. Commit-worthy only if a future slice will deliberately update it — and only after its CLI path reproduces its own pinned number.
+- **Points where both sides agree by construction can't be the test:** when two stages share the same key values at fixed points (e.g. interpolation keyframes every 10 frames), they match exactly at those points no matter how wrong the curve between them is. A test comparing only at the shared points reads ~0 forever and misses every between-points defect. Compare at every sample; treat the shared points as a sanity check (they should read ~0), never as the gate. Same trap: a replay test fed the production code's own recorded inputs reproduces production's errors along with its output — one leg must derive the expected result from an independent source.
+- **No eye-prose numeric gates:** the eye can't judge 5°; sparse samples step over excursions. Gate on the measured quantity itself, sampled finer than the excursion's width, threshold on p95 + maximum. An eye verdict supplements, never gates.
+- **Held-outs chosen by hardness before outcomes:** pick controls by the measured quantity that makes them hard (off nominal axis, high rate, worst geometry). A control where the driven quantity ≈ 0 passes trivially and proves nothing about the failing regime.
+- **Asserted ≠ measured:** a cert/plan boolean claiming a measured property must name its number or be renamed asserted-not-measured; an adverse metric already computed in the same artifact is wired to FAIL, not logged beside a passing claim.
+- **Pin the environment** (interpreter/build/seed) for any build-sensitive numeric gate; near-threshold under one build and far under another = unenforceable until pinned in the check itself.
+- **Correlated gates count once:** same estimator, same segments = one evidence, not two — state it. Pre-write the decision rule (which outcome routes to which leg, incl. explicit stop/no-change fallback); check sampling power per bin — an underpowered bin reads "not resolved", never the fallback by default.
 
 ### (b) Is there a materially better way?
 
 Not just split — arch, tradeoff, reuse, ordering, cost.
 
-Check:
-- Simpler arch (fewer moving parts, existing generic mechanism in repo or dependency already does it).
-- Cheaper/stronger tradeoff (batch vs per-item, push vs poll, memoize vs recompute, cache vs refetch).
-- Steps parallelizable vs must serialize — does ordering buy earlier signal?
-- Existing upstream tooling / library already provides it — avoid building.
-- Different representation (data structure, API shape, file format) removes a seam that forced a split.
-- DRY violation creating two implementations — one generic suffices?
-- Premature generalization vs duplication threshold.
-- If answer is genuinely "no better way beats chosen tradeoff", state explicitly why none beats — with tradeoff (correctness/simplicity/cost/robustness), not just assertion.
+**Enumerate before choosing.** On any non-trivial problem, list **6–24 mechanism-distinct approaches** (families, not parameter settings) before committing. One line each: mechanism + predicted failure + cheapest test that could prove it wrong. Score survivors on **expected effectiveness, simplicity** (parts, new machinery, failure modes), **general applicability** (class or instance?), risk/reversibility and the cost of that test. Record rejected approaches and why — a rejected approach re-proposed in disguise costs a full round. Scale: trivial/settled → skip with one line why. Routine → 6–12. Stuck/high-stakes/irreversible → 12–24. Stop when entries are variants of an existing family or share its predicted failure. Screening kills most; only survivors earn implementation. Top scorers are the finalists — later sections brief finalists, not the whole list.
 
-Critique given approach — don't redesign goal. An alternative solving different problem is scope creep, not better. Skip only for trivial one-liner.
+Check against the survivors:
+
+- Simpler arch / reuse an existing generic mechanism in repo or dependency.
+- Outcome mechanism named directly: a historical analogy (the old CTSS scheduler's last-in-first-out queue, paging) is a hypothesis, not a requirement. Smallest viable core first; faithful-to-history variants are follow-ups.
+- Cheaper/stronger tradeoff (batch vs per-item, push vs poll, memoize vs recompute, cache vs refetch).
+- Parallelizable steps vs serialized — does ordering buy earlier signal?
+- Existing upstream tooling already provides it — don't build.
+- Different representation (structure, API shape, format) removes the seam that forced a split.
+- Reserve by the unit the allocator counts (count reservation over positional fence — reuses the existing gate). Reservations stay work-conserving: they cap admission, never idle the resource while eligible work fits.
+- Size slices/quanta/grace from a measured transfer cost (slice = measured round-trip cost ÷ target overhead fraction). Grant a short grace window before preempting — work that may finish inside it is cheaper finished than resumed.
+- Two implementations of one thing → one generic?
+- A reuse claim names its call site and what re-runs it on incremental rebuild; a new pass wearing a reuse label is new machinery. An unanswered incremental re-run question is a finding.
+- Premature generalization vs duplication threshold.
+- "No better way" must state the winning tradeoff explicitly (correctness/simplicity/cost/robustness), not assert it.
+- **Do-nothing/park is the default outcome** if nothing beats it, not a failure: the active approach must beat it on pre-registered gates to displace it. A scratch finding the residual invisible/non-persistent lands the park with numbers — successful enumeration, not wasted work.
+- **Static family first:** before building a measured/runtime correction, test the static family (an analytic/calibration/sync fix inside existing machinery; zero runtime cost). Correlate the residual at each instant with the candidate static drivers (rate, constant offset, depth/geometry). A residual that tracks a rate or sits constant is a static misfit — the runtime family then dies unbuilt.
+
+Critique the given approach; don't redesign the goal. An alternative solving a different problem is scope creep. Skip only for trivial one-liners.
+
+### Split the work into small, separately testable changes
+
+Each plan step is one mechanism that a reviewer can check on its own. Commit-level splitting rules (one logical change per commit, the 200-line seam check, bisectability) live in `change-splitting` GC-30..GC-34; this section is the plan-level shape those commits must fit. A plan whose steps cannot land as such commits is not ready.
+
+- **Each step leaves the tree working.** It builds, and the relevant tests pass at that step — not only at the end. If step N passes only after step N+1, split further, or move the test (or seam) earlier.
+- **Each step carries its own test.** Behaviour change: it fails on the parent step and passes here — fail-old/pass-new per step, not per series. No-behaviour-change refactor: prove equivalence instead (existing tests pass unchanged, or output is identical).
+- **One purpose per step.** Separate behaviour, refactor, and test-only steps where practical, so a failure names its step. Bundling build+select (or fix+cleanup) in one step hides which half failed.
+- **Order by dependency, then risk.** No step needs a later step to work. Cheapest deciding test and de-risking probe first: earliest signal, cheapest stop.
+- **Each step rolls back alone.** Its own flag, or revert-safe against its parent. If reverting step N breaks later steps, the plan says so and orders accordingly.
+- **Split test:** for this step alone, can the reviewer state what changed, which test proves it, and how to undo it? Any answer that needs the next step means split further.
 
 ### (c) Is something missing from this plan?
 
-Most common plan failures are absence, not presence.
+Most plan failures are absences:
 
-Checklist:
+- Rollback/cleanup/undo per irreversible step
+- Ownership transfer spelled out (who owns the resource after hand-off)
+- Non-interference verification: which test/build/log proves existing workload still correct
+- Boundary/capacity: empty, full, concurrent, re-entrant, boundary ±1
+- Observability per step: log/metric/health/artifact — correctness and non-interference checkable
+- Failure notification: how a human knows a step failed (exit code, health, alert)
+- Decision owner when ambiguous during execution
+- What unblocks downstream (tag/contract/API/file)
+- Out of scope + why (non-goals carry-over)
 
-- Rollback / cleanup / undo for each irreversible step
-- Ownership transfer spelled out (who owns resource after hand-off)
-- Non-interference verification (existing workload still correct — which test/build/log proves)
-- Boundary / capacity: empty, full, concurrent, re-entrant, boundary ±1
-- Observability per step: log line, metric, health endpoint, artifact exists — so correctness (right thing/right params/right place) and non-interference checkable
-- Failure notification: how human knows step failed (exit code, health, alert)
-- Who owns decision when ambiguous during execution (human trigger owner)
-- What unblocks downstream (tag / contract / API / file existence)
-- What stays out of scope and why (Non-goals carry-over)
-
-If missing is required for plan to be safe/verifiable, it's finding — not "nice to have".
+Missing-but-required-for-safe/verifiable = a finding, not a nicety.
 
 ### (d) Are prerequisites and boundaries explicit?
 
-- Upstream CONTRIBUTING / CLAUDE / AGENTS found? Which file, which section?
-- External dependency version pinned? Which artifact / control?
-- Irreversible step guarded (backup, feature flag, canary, confirmation gate)?
-- Existing tests/build listed as non-interference signal (cmd + expected)?
-- Scope limits written (what this plan does NOT do and why — positive framing: say what *is* in scope clearly, link non-goals to separate doc if long)?
+- Upstream CONTRIBUTING/CLAUDE/AGENTS found? Which file, which section?
+- External dependency version pinned? Which artifact/control?
+- External identifiers (model, repo, package, dataset) verified to resolve in their primary catalog/API before being named in the plan; an unresolved slug gets searched or recorded as unverified — plausibility is not evidence.
+- Combined stage gated behind ONE tree containing every change it exercises (merged tree built + CPU-gated first); two halves proven separately don't schedule a stage needing both.
+- Irreversible step guarded (backup, flag, canary, confirmation)?
+- Existing tests/build listed as non-interference signal (command + expected)?
+- Scope limits written (what this plan does NOT do, and why)?
+
+### (e) Simple words, unambiguous?
+
+Applies to the plan and everything it produces (changelogs, comments, commit/PR text, docs). This skill's own text is held to the same test — an undefined term here is a finding against this skill:
+
+- **Plain words first:** the shortest common word that is exact. Jargon/acronym only if the audience owns it or it's defined at first use.
+- **One term, one meaning:** same word = same thing throughout; no pronoun ("it", "this") without a named antecedent. Name actor + action + object (who does what to what).
+- **Numbers carry unit, value, and comparison target:** not "large", "soon", or "nearby" without the threshold they're compared against.
+- **Scoped absolutes:** every/always/never state their condition; a negation states what IS true instead.
+- **Restatement test:** a fresh reader restates each load-bearing claim in their own words. A restatement that differs from the text, or needs a guess, is a finding — rewrite until the restatement is forced. An ambiguous term blocks the clean sweep like any other finding.
+
+### Minimal-core extraction
+
+When a plan is too big for any reviewer to take whole, extract the smallest core that delivers the behaviour alone; park the rest — don't iterate the full design hoping it shrinks.
+
+1. Rank streams/features by value-per-complexity; name the smallest useful alone.
+2. Extract it standalone: own flag, own proof, own rollback. Park the remainder as follow-ups noting what core each builds on.
+3. Review the core with one question: does it ship alone, or does it secretly drag parked complexity back in? A strengthening that removes machinery is in; one that re-adds a parked stream is scope creep.
+4. Build with the core behind a default-off flag: failure demo (off) and fix demo (on) from one binary; the flag is the rollback.
+5. Re-run review after any simplification — a smaller plan can lose a load-bearing part while looking cleaner.
+
+### Quantitative / performance plans (throughput, quantization, kernels)
+
+These fail on arithmetic, not structure. Check before any census or build:
+
+- **Parametrize uplift by the shrinking byte share.** Only fraction `f` of bytes/token changes. Perfect-efficiency uplift is capped at `1/(1-f+f*r)` (`r` = new/old bytes for that fraction). Never apply the shrunk component's rate to total bytes/token. Measure `f` at the operating batch/length (including KV reads) in step 0. Efficiency-1 uplift below target means NO-GO, before weeks of work. Two different quantities — keep them apart: `f` is the fraction of bytes/token read per token (speed); total-model size reduction is all experts together (capacity). Report step 0 as two verdicts: a **speed track** (uplift gate; a miss blocks only kernel/serve steps) and a **capacity track** (all-in size + quality-noise gate; proceeds regardless of `f`). Do this whenever running with less offload is itself worth having. The efficiency-1 number is a ceiling no kernel can beat, so a step-0 miss is arithmetic, not pessimism. Step 0b (a small throwaway benchmark script) then measures the real efficiency factor, before census/packer weeks.
+- **Budgets need a noise floor, and charge to one cap:** denominator = fastest production path (warm cache). Report the median of N≥3 runs with spread; a budget inside the run-to-run spread is unenforceable. Charge every leg to ONE cap for the whole project, not a fresh budget per leg. Price each candidate end-to-end, including producing its inputs (decode/project/fetch). Before claiming zero marginal cost, audit the cache key: a per-item-varying artifact inside a cached composition changes what gets reused.
+- **Achieved, not peak, bandwidth:** realized tok/s already includes dispatch/overhead — subtract once or state the table conservative. Kernel gates are relative: new kernel effective GB/s ≥ `e_min(f)` × incumbent's in the same microbench on real shapes (batch 1 + operating points). Headroom in tok/s is not headroom in bandwidth efficiency.
+- **Count bits all-in:** weights + group scales + outliers with index (bpw = bits per weight; ~0.16 bpw for 1% fp16 outliers, ~0.32 with their indices) + low-rank `r(m+n)/(mn)` + scale vectors + format tags. "Mass" = parameter fraction. A stated margin is checked against the all-in number.
+- **Honest placement:** a rotation can't fold into diagonal scales — it's a global residual rotation folded through norm into all consumers (zero kernel cost) or an online per-matrix transform priced into the microbench. Gate on end-to-end output equivalence (logits to tolerance), not algebraic identities (`R^T R = I`).
+- **Bit-width unit/layout vs shared channels:** for SwiGLU (gate row × up row, then down column back to the residual stream) the unit is that intermediate channel (gate row, up row, down column share one permutation); permuting down's output rows is a runtime gather over shared residual channels. Per-expert/per-matrix width is the kernel-friendly baseline within-GEMM banding must beat at equal bpw.
+- **Quality method fixed now, number from step 0:** primary = per-token KL divergence (KLD: how far this output's token probabilities moved from the reference model's) vs a fixed reference on a fixed token set (worst decile = top 10% of tokens by KLD; NLL, the plain average loss, secondary); noise floor = max(bootstrap CI, spread between two equally-valid quantizations). Calibration/eval sets disjoint. State host-RAM floor per eval mode (~weights bf16, ~2× if fp32 materializes, less if streaming) — it decides whether the reference is obtainable.
+- **De-risk the kernel early, one idea per step:** synthetic microbench of the new primitive vs incumbent runs parallel to data work and can stop the project before the census. Separate packer-correctness (bytes == accounting, bit-exact round-trip) from quality selection; separate scoring from rotation/fold-back. A step bundling build + selection hides which half failed.
 
 ### Converged criteria
 
-Converged = one full iteration with no new finding across (a)..(d). Iterating on plan cheap; iterating on implementation wastes cycles.
+Converged = one full iteration with no new finding across (a)..(e). Iterating on the plan is cheap; on the implementation, wasteful.
 
-Watch trend, not count. Findings shrinking each round → converging regardless of iteration count. Recurring same scale/structural → wrong altitude, rescope/restart instead of grinding.
+Watch trend, not count: findings shrinking → converging regardless of rounds. Same scale/structural finding recurring → wrong altitude; rescope or restart, don't grind.
+
+## Successive reviewers
+
+Brief every prior round: each verdict, what was fixed, current rev. A reviewer told the history hunts what prior rounds missed; without it, round 2 re-litigates round 1.
+
+Brief carries: plan path + rev, prior verdicts (one line each on what changed), instruction to look for what prior rounds missed, same return contract (severity + file:line + concrete fix, FOUND vs INFERRED, APPROVE / APPROVE-WITH-CHANGES / REJECT). Parent verifies each round's load-bearing claims live before applying — a reviewer's probe output is a self-report until re-run.
+
+**First-round briefs present finalists, not just the winner — when the choice is genuinely unclear** (top scores within noise, disagreement on effectiveness/simplicity/generality, or an irreversible downstream step depends on the pick). Present 2–4 finalists, one block each: mechanism, predicted failure, cheapest deciding test, what evidence flips the choice. Ask the reviewer to rank, name any missing family, and state the deciding evidence. Alternatives solve the same goal/spec — a different-problem alternative is scope creep. Padded variants sharing one failure mode are not finalists. Later rounds converge: chosen path + the discarded-approaches list only; re-open an alternative only on new evidence invalidating a premise it rested on. Clear choice → winner + one-line discarded list, no forced balance.
+
+Dispatch via kanban to the `reviewer` profile (pin model + provider explicitly, `goal_mode=true` for open-ended rounds) — the board persists verdicts across context windows. Parent self-review does NOT satisfy external approval: every commit in an unpushed stack needs a reviewer verdict pinned to its exact hash; any amend (even message-only) moves the hash — re-confirm by range-diff against the approved tip, then present amended hashes for owner review. Standing reviewer requirements live in the reviewer profile's memory, not each brief (one write, every round inherits it) — but a profile-memory rule binds only tasks dispatched through that profile; other routes need the brief text.
+
+Final-round brief sets the convergence bar: APPROVE iff the fold (= the applied fixes) is faithful and nothing remains that changes outcome or risk; APPROVE-WITH-CHANGES only for genuinely new findings. Lead with fold verification — quote each prior required change, confirm it landed as meant; a softened, misread, or dropped fold is itself a finding. Also hunt sibling holes: did the last fix create a new one? Look for a close-out relabelled under the original target name; a gate formula still hardcoding a nominal denominator; a worked example with unstated assumptions; a conditional claim now stated unconditionally. A fix-up that closes one hole and opens a sibling is CHANGES, not near-GO.
+
+**Applying review fixes is full-text, not gates-only:** sweep every section — candidate bodies, sequencing, discarded list, gates — for claims the fix superseded. The commonest surviving APPROVE-WITH-CHANGES item is a folded gate contradicted by a body nobody fixed. Grep the new rev: every dropped or demoted name must appear only as rejected. Check scripted edits landed (assert the target text is present; count replacements) — a string replace over wrapped prose can silently do nothing and cost a full round. Any text change after a GO means the GO pins the old text only: close with a diff-only check (name the diff scope; confirm the GO points are unchanged). Don't let the old GO stand for new wording.
+
+### Direct reviewer rounds (resume, not redispatch)
+
+Fallback when the kanban reviewer profile isn't spawnable or the plan lives off-board — equivalent, and cheaper (session keeps prior verdicts):
+
+1. Round 1: `hermes -p reviewer chat --query-file <brief> --oneshot` backgrounded with notify; brief points at the plan file, asks full read + verdict.
+2. Next rounds: `--resume <session-id>`, brief lists fold items by name, asks reviewer to verify each (quote new file:line), return GO or only still-open items. Never a full re-review round 3+ — it re-litigates closed points.
+3. After applying fixes, confirm folds landed with a terminal check (grep/sed). The file viewer may serve stale cached text after a rewrite; when viewer and terminal disagree, trust the terminal.
+
+### Single lineage discipline
+
+One plan has one live lineage: one chain of revisions, rev N+1 replacing rev N. Before queueing a fix-up, list the board for same-plan tasks. No parallel lane on a different rev base — a reviewer cannot GO a rev built on the wrong base, however good each lane's fixes are. One writer per rev. Name the base rev (or attachment) in the brief. Reconstruct from the latest attachment if scratch was cleaned. Verify GO on the durable path (`attachments/<task>/plan.md`), not scratch. A writer attaches the deliverable before completion, names the durable path in its report, and re-checks it before declaring done — a completion claim with no surviving artifact is a false completion. Attach regeneration-critical inputs too (anchor/track files, seed boxes, exact commands, interpreter), not just deliverables. Comment dead lanes with reason + replacing rev — a silent dead lane gets rediscovered and re-queued.
+
+Carry-backs: a follow-up-phase review can invalidate a premise the approved base shares. Fold it into the base as a gate prerequisite (a fix/check that must go green first), never a re-review of approved scope; name exactly which base legs it gates — base stays approved-but-blocked, not reopened.
+
+## Kanban plan → gated review chain
+
+For detailed plans across several projects, iterated until writer and reviewer agree: create one paper-only plan task per project (state in the body: no code, no GPU, no downloads). Add a reviewer task with `parents=[plan_task]`, so it cannot start until the plan exists. The reviewer iterates by comment with the writer until they agree on every material detail. GO only when every number traces to a banked design or a cited measurement. Default split: the writer surveys and plans (gap tables with file:line on both sides, ordered legs, week-scale estimate, cross-project dependencies stated). The reviewer sends required fixes; the reviewer never writes the plan. A plan that hides a cross-project dependency (a port that only helps if another project's placement is solved) is not GO until the ordering is stated.
+
+### Self-sustaining iteration chain (parent drives outer loop only)
+
+Outcome contract in the card body, so the loop perpetuates itself:
+
+- GO: `kanban_complete` with verdict. Implementation is a separate card — create only if clearly the intended next step, else name it in the summary.
+- CHANGES: findings as a comment, then next writer-revision card + next reviewer card (gated on the revision). Each revision a full replacement, not a patch note; each review marks every prior item closed/open/disputed-with-evidence.
+- Unanswerable blocking objection: `kanban_block(kind=needs_input)` — the only outcome that wakes the parent.
+
+Parent job = outer loop only: inspect the board before creating anything; notifications are pointers (read the handoff, not the summary); intervene only on deadlock/escalation. Re-checking a round the chain already queued wastes context — the next card existing is the signal. Verify every round's load-bearing claims against the tree (live probes, counts, arithmetic), not the plan text — a reviewer who only reads converges on internal consistency, never truth.
+
+## Parallel reviewers (blind first, reconcile after)
+
+Successive reviewers get history; parallel reviewers must NOT — same brief, same return contract, no access to each other's verdicts. Independence is what makes agreement meaningful.
+
+Reconcile by collapsing, not averaging. Restate any split as the single question that decides it. That includes splits on which approach to take: unanimous approval covers the pick, so a split on the pick is a split verdict. Resolve it with the deciding question, or the cheapest experiment that distinguishes the options and that the reviewers agree on. Never use majority vote, and never let the parent pick a side. A fact one reviewer verified (hash, measurement, config) settles another reviewer's flag-only finding outright. If one reviewer says NO-GO on the claim as stated and others say GO-with-changes, narrow the claim until all verdicts agree. Record what the narrowing gives up. Never average a NO-GO into a GO on the original claim.
+
+## Live amendments to a running plan
+
+User adds a requirement while a plan task is queued/running → fold it into that task; don't spawn a duplicate plan or second review. Append a dated comment stating, in order: new signal/rule, the bound keeping it from becoming a new starvation, the metric proving it, interaction with every earlier rule (explicitly: what must NOT reset — accrued wait priority, a running proof, approved scope). The queued reviewer arbitrates the amended plan. One plan, accumulating amendments, one verdict.
 
 ## Plan format
 
 ```markdown
 # <slug> plan
-
 Goal: one sentence — what it IS and provides (positive, checkable), not what it isn't.
-Non-goals: out of scope + why (link to spec or provenance doc, don't define main goal by negation)
+Non-goals: out of scope + why (link spec/provenance; don't define the goal by negation)
 Deps discovered: CONTRIBUTING.md X, recent log Y, pinned version Z
+Approaches considered: finalists (2–4 when unclear) mechanism / predicted failure / cheapest deciding test / flip evidence; discarded list (one line each: approach + why rejected); pick + rationale. Trivial/settled → one line why enumeration skipped.
 Steps:
-- [ ] 1. <step> — owner, inputs/outputs, observable (cmd/log/metric/artifact), non-interference check, rollback
-- [ ] 2. ...
+- [ ] 1. <step> — owner, inputs/outputs, observable (cmd/log/metric/artifact), its test (see split section), non-interference check, rollback
 Risks + mitigations
 Rollback: strategy per irreversible step
 Verification: end-to-end cmd + expected
 Ownership: who decides when ambiguous
-Open Qs (should be 0 if socratic done, else triggers)
+Open Qs (0 if socratic done, else triggers)
 ```
 
-**Positive framing in goals:** Say what it provides (capability, checkable outcome) not list of excluded origins. Bad: "kernel-free, not X". Good: "installable skills + install script that probe ~/.claude/, ~/.hermes/, AGENTS.md with confirmation gate; factual-integrity, comment WHY, changelog one idea/para". Exclusion history / "started from X but ..." belongs in CONTRIBUTING provenance or references doc.
+**Goals positive-framed:** say what it provides (capability, checkable outcome), not a list of excluded origins ("kernel-free, not X" is bad; "installable skills + installer probing ~/.claude/, ~/.hermes/, AGENTS.md behind a confirmation gate" is good). Exclusion history belongs in CONTRIBUTING provenance or a references doc.
 
 ## Human escalation — when to ask
 
-Ask only on 4 triggers + one implicit from (c)/(d) (keeps role disjoint from socratic which is pre-plan divergent):
+**Reviewers first:** send routing decisions to both reviewers first, as blind finalist briefs. Each ranks the finalists and names a pick. If main and both reviewers agree, proceed without the owner — unanimous agreement is what makes not waiting safe. Escalate only on: a split verdict; an irreversible or externally visible step; or an owner-taste call (push/landing, spend, product choices with no deciding evidence). Several reasonable options is not a reason to block: agreement of the three is the gate.
 
-1. Spec ambiguity not resolvable from written spec+discovery blocks step ordering.
-2. Competing constraint tradeoff needs relaxation — e.g. "minimal fix" vs "extract helpers now", "perf target needs bigger change than allowed".
-3. Irreversible / externally visible / high-stakes step would execute next and plan still has >1 viable path.
-4. No convergence after 2 iters same finding same scale → need scope change signal.
-5. Implicit from (c)/(d): missing boundary that only human can settle (e.g. rollback downtime acceptable? canary %?) — convert to (1) or (2) with options.
+Ask only on these triggers (+ implicit from (c)/(d)/(e); keeps the role disjoint from socratic-spec, pre-plan divergent):
 
-How to ask:
+1. Spec ambiguity unresolvable from spec + discovery blocks step ordering.
+2. Competing constraint tradeoff needs relaxation ("minimal fix" vs "extract helpers now"; perf target needs a bigger change than allowed).
+3. Irreversible / externally visible / high-stakes step executes next and >1 path is still viable.
+4. No convergence after 2 iterations at the same finding/scale → scope-change signal.
+5. Implicit: a boundary only a human can settle (rollback downtime acceptable? canary %?) — convert to (1) or (2) with options.
 
-- 1 sentence context why blocked.
-- 2-4 concrete options with tradeoff (correctness/simplicity/cost).
-- Your recommendation + what will happen.
-- What is blocked until answer.
+How to ask: one sentence of blocked context; 2–4 concrete options with tradeoff (correctness/simplicity/cost); recommendation + what happens; what is blocked until answered.
 
 ## Boundary vs socratic-spec
 
-- socratic-spec: divergent pre-plan, output spec.md, closes blocking Qs.
-- plan-iteration-gate (this skill): convergent post-spec, output plan.md. Re-opens human Q only when can't proceed without tie-breaker. Document boundary in both so user sees.
-- Also self-review-gate Gate2 repeats same 4 questions — this skill is standalone when you want loop definition without Gate1 self-review; keep in sync (b) wording must match: "materially better way", not "better split".
+- socratic-spec: divergent pre-plan → spec.md, closes blocking questions.
+- This skill: convergent post-spec → plan.md. Re-opens a human question only when it cannot proceed without a tie-breaker.
+- self-review-gate Gate 2 repeats (a)..(d) — keep (b) wording in sync ("materially better way", not "better split"). (e) here is new; sync it there separately — distinct from self-review-gate's own (e) cut test.
 
 ## Related
 
 - socratic-spec for pre-plan.
-- self-review-gate Gate1 for per-ship self-review, Gate2 same (a)..(d) — keep (b) wording in sync.
-- project-discovery Stage 0 for upstream rules bounding plan.
-- factual-integrity for how to source evidence claim in plan.
-- generic-principles "Positive framing" section for how to phrase Goal.
+- self-review-gate Gate 1 per-ship; Gate 2 same (a)..(d) (keep (b) wording in sync).
+- project-discovery Stage 0 for upstream rules bounding the plan.
+- factual-integrity for sourcing evidence claims in the plan.
+- generic-principles "Positive framing" for phrasing the Goal.
