@@ -25,7 +25,7 @@ index cannot answer. Grounds review claims in the current tree.
 ## Use with
 
 Any review or audit step that names files, symbols, or call sites:
-self-review-gate Gate 1 (a) "did you fix all call sites", code-structure
+self-review-gate self review (a) "did you fix all call sites", code-structure
 sister-pattern check, comment-quality contradiction grep.
 
 ## Install / wiring

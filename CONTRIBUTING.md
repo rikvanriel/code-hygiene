@@ -16,7 +16,7 @@ MIT — matches the origin of some integrated content.
 - artifact-handoff owns GC-80..GC-84 (self-identifying artifacts, retained inputs, cache provenance, read-back, local vs remote state).
 - repo-hygiene owns GC-90..GC-96 and GC-101 (paths, runtime config, generic-module constants, machine-derived data, throwaway scripts, one canonical copy, least privilege, tree-clean close).
 - upstream-hygiene owns the class-based leak ban, Step 0 discovery, and the human submission gate.
-- self-review-gate owns Gate 1/Gate 2, review hygiene, and the human-escalation triggers.
+- self-review-gate owns self review / peer review, review hygiene, and the human-escalation triggers.
 
 Others cross-reference, never restate normative text. A rule ID is *declared* by exactly one skill; cross-references elsewhere are expected and allowed.
 
@@ -52,6 +52,6 @@ Core `skills/` and `docs/generic-principles.md` state rules in project-generic t
 1. `./scripts/phases.py --phase 0` for discovery.
 2. Ambiguous or ≥3-step work: `socratic-spec` → spec, then `plan-iteration-gate` → plan with an observable signal per step.
 3. Draft with `factual-integrity` + `code-structure` + `comment-quality`.
-4. `self-review-gate` Gate 1 + `llm-tells` before commit.
+4. `self-review-gate` self review + `llm-tells` before commit.
 5. `changelog-quality` + `upstream-hygiene` when writing the message.
 6. `./scripts/check-hygiene.sh` must PASS.

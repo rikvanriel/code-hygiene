@@ -1,7 +1,7 @@
 ---
 name: pre-commit-check
 description: "Use before commit or push, or when asking if work is ready. Runs hygiene, changelog, and never-invent gates."
-version: 1.0.1
+version: 1.0.2
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -84,4 +84,4 @@ Never auto-skip gate as filler — if can decide with discovery within 2 searche
 - changelog-quality GC-10..GC-17 owns subject cap
 - factual-integrity R0 never invent
 - project-discovery Step0 ordered search
-- self-review-gate Gate1 4Q + cut test post-pass after this gate
+- self-review-gate self review 4Q + cut test post-pass after this gate

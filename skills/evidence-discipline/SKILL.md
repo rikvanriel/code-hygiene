@@ -1,7 +1,7 @@
 ---
 name: evidence-discipline
 description: "Use when measuring, benchmarking, or validating anything — proves the instrument, the sample, and the artifact."
-version: 1.0.0
+version: 1.0.1
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -122,5 +122,5 @@ grep -c "DONE" run.log 2>/dev/null || echo "no completion marker -> report as mi
 
 - `factual-integrity` GC-01..GC-09 — never invent a value; this skill covers values you did measure.
 - `pre-commit-check` — gates before a push, including whether claims have evidence behind them.
-- `self-review-gate` — Gate 1 (a) asks for the failure mode; here asks whether the number could be wrong.
+- `self-review-gate` — self review (a) asks for the failure mode; here asks whether the number could be wrong.
 - `systematic-debugging` — reproduce and verify a fix; the known-input probe lives there too.

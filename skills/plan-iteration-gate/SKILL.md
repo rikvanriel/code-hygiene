@@ -1,7 +1,7 @@
 ---
 name: plan-iteration-gate
 description: "Use when refining a draft plan, stuck iterating, or deciding whether to escalate to a human. Converges via 5Q loop."
-version: 1.5.2
+version: 1.5.3
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -263,12 +263,12 @@ How to ask: one sentence of blocked context; 2–4 concrete options with tradeof
 
 - socratic-spec: divergent pre-plan → spec.md, closes blocking questions.
 - This skill: convergent post-spec → plan.md. Re-opens a human question only when it cannot proceed without a tie-breaker.
-- self-review-gate Gate 2 repeats (a)..(d) — keep (b) wording in sync ("materially better way", not "better split"). (e) here is new; sync it there separately — distinct from self-review-gate's own (e) cut test.
+- self-review-gate peer review repeats (a)..(d) — keep (b) wording in sync ("materially better way", not "better split"). (e) here is new; sync it there separately — distinct from self-review-gate's own (e) cut test.
 
 ## Related
 
 - socratic-spec for pre-plan.
-- self-review-gate Gate 1 per-ship; Gate 2 same (a)..(d) (keep (b) wording in sync).
+- self-review-gate self review per-ship; peer review same (a)..(d) (keep (b) wording in sync).
 - project-discovery Stage 0 for upstream rules bounding the plan.
 - factual-integrity for sourcing evidence claims in the plan.
 - generic-principles "Positive framing" for phrasing the Goal.

@@ -1,7 +1,7 @@
 ---
 name: systematic-debugging
 description: "Use when debugging a failure — failing test, crash, broken behavior, or flake. Finds root cause before fixing."
-version: 1.0.0
+version: 1.0.1
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -73,5 +73,5 @@ make check && ./repro.sh && echo PASS
 
 - `factual-integrity` never invent, TODO, paste verbatim.
 - `change-splitting` splitting understand vs fix into separate PRs when large, each intermediate builds.
-- `self-review-gate` Gate1 (c) missing overlaps — this details per-debug specifics.
+- `self-review-gate` self review (c) missing overlaps — this details per-debug specifics.
 - `project-discovery` Step0 upstream bug report template.

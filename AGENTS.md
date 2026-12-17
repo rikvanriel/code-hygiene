@@ -25,14 +25,14 @@ Obey CONTRIBUTING.md single-source principle (factual-integrity owns R0, changel
    - Observable signal per step, trend vs count, rescope when stuck at same scale
    - Ask human only on 4 triggers: ambiguity unresolvable from spec+discovery, constraint tradeoff needs relaxation, irreversible/high-stakes with >1 path, no convergence after 2 iters same finding → need scope change
 4. **Phase 3 — code draft:** `code-structure` + `comment-quality` + `factual-integrity` + `repo-hygiene`
-5. **Phase 4 — self-review:** `self-review-gate` v1.2 + `evidence-discipline` + `artifact-handoff` — Gate1 before final output:
+5. **Phase 4 — self-review:** `self-review-gate` v1.2 + `evidence-discipline` + `artifact-handoff` — self review before final output:
    - (a) What's wrong? failure modes, invented claims, concurrent derefs before free, all call sites
    - (b) Is there a materially better way? one concrete alternative with tradeoff or explicit no-better
    - (c) Is something important missing? same checklist as (c) above + ownership transfer, cleanup, boundary
    - (d) Positive framing? says what it IS not what isn't; tagline/first 3 paras no "not X"/"...-free"
    - (e) Cut test: would cutting sentence lose actionable info for external reviewer with zero private context?
    - Limit: raises floor, doesn't replace second eyes. If irreversible/externally visible/others act without re-check — get second opinion.
-   Gate2 = same 4Q as plan-iteration.
+   Peer review = same loop as plan iteration.
 6. **Phase 5 — changelog/PR:** `changelog-quality` + `upstream-hygiene` v2.1 self-dogfoods
 
 `./scripts/phases.py --phase N [--profile minimal|full]` prints the exact cat commands and current token budgets. Read the numbers from its output rather than from this file, so the two cannot drift apart.
@@ -93,7 +93,7 @@ Say what it IS, not what it isn't. Capability-positive: "Generic checkable rules
 
 Exclusion history/provenance belongs in CONTRIBUTING.md and docs/references/kernel-style-as-example.md — not tagline/first 3 paras.
 
-Encoded as check: self-review-gate Gate1 (d) and llm-tells final pass flag first-3-paras defining by "not X" / "...-free" / "without Y". Socratic Goal must be positive capability, non-goals holds exclusions.
+Encoded as check: self-review-gate self review (d) and llm-tells final pass flag first-3-paras defining by "not X" / "...-free" / "without Y". Socratic Goal must be positive capability, non-goals holds exclusions.
 
 ## Distribution
 

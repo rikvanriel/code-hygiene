@@ -1,7 +1,7 @@
 ---
 name: llm-tells
 description: "Use as a final pass before commit or PR, or when text sounds AI-generated. Strips AI tells from code, comments, changelogs."
-version: 1.1.1
+version: 1.1.2
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -13,7 +13,7 @@ metadata:
 
 # LLM Tells — Final Pass
 
-Final-pass checklist for generic repo (derived from kernel-readability but project-agnostic). Run after self-review-gate Gate1 before finishing.
+Final-pass checklist for generic repo (derived from kernel-readability but project-agnostic). Run after self-review-gate self review before finishing.
 
 Scope: text your patch adds/changes. Pre-existing prose out of scope — rewriting it inflates diff and collides with later patches touching same lines. Fix in own commit.
 

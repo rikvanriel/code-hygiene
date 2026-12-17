@@ -1,7 +1,7 @@
 ---
 name: socratic-spec
 description: "Use when the goal is ambiguous, needs clarifying, or has 3+ steps. Builds a spec one question per turn."
-version: 1.1.0
+version: 1.1.1
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -57,7 +57,7 @@ Positive framing: Goal must say what it provides, not list of excluded origins. 
 
 - This skill = divergent, closes ambiguity. Success = spec.approved. Output = `spec.md`.
 - `plan-iteration-gate` = convergent, from approved spec, splits into steps, runs 4 questions per iteration: (a) what's wrong (b) better way (not just split, per fix) (c) missing (d) boundaries explicit. Asks human again ONLY on triggers (ambiguity, constraint tradeoff, irreversible/high-stakes, no convergence after 2 iters + implicit missing boundary).
-- `self-review-gate` Gate2 same 4Q but with Gate1 pre-ship (a) wrong (b) better way (c) missing (d) positive framing (e) cut test. Keep (b) wording in sync: "materially better way" not "better split". (d) positive framing encodes rule that Goal must not define by negation.
+- `self-review-gate` peer review same loop but with self review pre-ship (a) wrong (b) better way (c) missing (d) positive framing (e) cut test. Keep (b) wording in sync: "materially better way" not "better split". (d) positive framing encodes rule that Goal must not define by negation.
 
 Flow: socratic closes → plan-iteration re-opens only when plan can't proceed without tie-breaker.
 

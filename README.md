@@ -65,9 +65,9 @@ changes by hand.
 |-------|------|-------|------------|
 | 0 | discovery | `project-discovery` + `references/index.md` | before any edit |
 | 1 | spec interview | `socratic-spec` (divergent) | ≥3 steps / ambiguous goal |
-| 2 | plan iteration | `plan-iteration-gate` + `self-review-gate` Gate2 | after spec approved |
+| 2 | plan iteration | `plan-iteration-gate` + `self-review-gate` peer review | after spec approved |
 | 3 | draft code | `code-structure` + `comment-quality` + `factual-integrity` + `repo-hygiene` + `generic-principles` | always hot from here |
-| 4 | review gate | `self-review-gate` Gate1 + `llm-tells` + `evidence-discipline` + `artifact-handoff` | mandatory before commit |
+| 4 | review gate | `self-review-gate` self review + `llm-tells` + `evidence-discipline` + `artifact-handoff` | mandatory before commit |
 | 5 | changelog/PR | `changelog-quality` + `upstream-hygiene` | mandatory when drafting message |
 
 See `docs/generic-principles.md` for the cliff-note summary.
@@ -131,7 +131,7 @@ Process:
 - **project-discovery** — Step 0 ordered search for CONTRIBUTING / HACKING / AGENTS, plus loading the project's current rules rather than a remembered copy.
 - **socratic-spec** — interview to assemble a spec, one question per turn.
 - **plan-iteration-gate** — the 4-question loop until converged, with observable signals, premise verification before building, and dry-run first for state-mutating automation.
-- **self-review-gate** — Gate 1 self-review plus Gate 2 plan iteration plus review hygiene plus human-escalation triggers.
+- **self-review-gate** — self review plus peer review iteration plus review hygiene plus human-escalation triggers.
 - **systematic-debugging** — understand, reproduce, minimal fix with ownership analysis, verify including non-interference; root cause before reboot.
 - **pre-commit-check** — wraps the runnable checks before a push, no auto-fix; guards enforced not documented, declared limits not tool defaults, what was not exercised stated, removal/rename drift reported mechanically.
 - **skill-authoring** (GC-50..GC-59) — trigger-first descriptions, tag vocabulary, new-skill checklist, rule reachability from the loaded context, scoped knowledge, one home per piece of guidance, split a body by load frequency.
