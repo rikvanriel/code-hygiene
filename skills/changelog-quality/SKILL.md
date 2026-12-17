@@ -1,7 +1,7 @@
 ---
 name: changelog-quality
 description: "Use when drafting or reviewing a commit message, changelog entry, diff summary, test plan, cover letter, or PR description. States problem, cause, fix invariant."
-version: 1.0.1
+version: 1.1.0
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -90,6 +90,47 @@ Verification checklist:
 ### GC-19 — Credit copied or ported code in the commit that introduces the copy
 
 When a change brings in code that originated elsewhere — another project, another file in the same tree, a snippet from a specification or a public example — the credit belongs in the commit that introduces it, not in a later cleanup: `Co-authored-by:` / `Based-on:` / the upstream link in the message, and the source named in a comment where the adaptation is not obvious. A credit added in a follow-up commit arrives after the history that needed it, and a license-relevant origin is exactly the thing a reviewer cannot reconstruct from the diff. If the origin is not known, say that, rather than omitting it.
+
+### GC-27 — Test plans name the coverage; Residual and Cost lines in plain words
+
+- "Test plan: 13 pins" tells the reviewer nothing about the tests. Name what they cover: "Add test cases covering qux and zzz". A count may stay as evidence beside the coverage, never instead of it.
+- Drop the `Test plan:` header itself: it repeats what the paragraph already announces. The coverage sentence stands alone as the message's closing paragraph.
+- "Residual:" and "Cost:" lines list what the patch leaves undone or what it adds — write them in plain words a cold reader parses: "Does not address FOO"; "Adds a BAR database field". No bare labels, no mechanism shorthand.
+- Test: cover the test-plan sentence with your hand — can you still say what behavior the tests pin? If only a number remains, rewrite. Then cover just the header — if nothing is lost, it stays deleted.
+
+### GC-28 — No cost talk without a significant cost change
+
+- A change that adds no cost says nothing about cost. "Adds no new costs; ends one declared cost" gets cut — the absence of a change is not information.
+- Cost or performance appears only with a significant change: a speedup, a slowdown, a new category or type of stored data (one the changelog does not reflect elsewhere), or a significant change in the amount of data.
+- Test: delete the cost sentence — if no number or stored-data claim the reader needs goes with it, it stays deleted.
+
+### GC-29 — Results are a setup sentence plus a fixed-width table, never a wall of prose or markdown pipes
+
+Numbers go in a table, not in sentences. The results section is at most two sentences of setup (what ran, on what rig, under what config) followed by a table whose rows are the conditions and whose columns are the metrics — before/after, per-leg, hit rates, wall times.
+
+- Open the results paragraph with what the test did, never where it ran; venue and rig names live in the setup sentence or not at all. Drop build-status filler ("builds clean") — it says nothing about the change.
+- Pipe tables (`| a | b |`) do not render in every viewer the message is read in — plain-text mail, some phone clients, review tools that strip markup. Format every results table as fixed-width text: one header row, aligned columns, two-space separators, no pipes and no separator row. Keep backticks around code spellings; they are literal characters, not markup.
+
+```
+check                   before    after
+`login redirect host`   accepts   rejects
+`session token expiry`  works     works
+```
+
+- Test: paste the table into a plain-text buffer — if the columns still align and no character needs rendering to make sense, it passes. A table that only fits as markdown gets re-cut, not re-markuped: shorten labels before reaching for pipes. Delete the venue clause — if the paragraph still says what was done, keep the deletion.
+
+### GC-97 — Plain-words rewrite test, per sentence
+
+For every sentence in the message, ask: can this be rewritten into plain words? If yes, rewrite it. The test fires especially when the subject is an abstraction doing a human verb — *reads, sees, asks, lends, carries, handles* — or when a compound adjective ("mixed-exclusivity") smuggles the dimension past the reader: name the varying property in plain words in the same breath ("some entries are exclusive, some are not").
+
+- Test: can you point at the subject in the tree? If not, rewrite — put a concrete actor on the verb ("the process writes to the copy; the holder keeps the old page"). Delete the compound — if the sentence still says the same thing in common words, keep the deletion.
+- Allowed when the abstraction is measurable ("the queue grows by one entry per save") — numbers make it concrete.
+
+### GC-98 — Renames sweep messages too
+
+A token rename greps the messages as well as the tree: `git log --format=%B` must show zero hits for the old spelling outside the rename commit itself, or the message rots the moment the rename lands. Same for version pins: tests forge the previous revision generically, never by naming a dead intermediate number.
+
+- Test: after any rename, the old spelling appears in messages only where the change itself is described.
 
 ## Verification
 

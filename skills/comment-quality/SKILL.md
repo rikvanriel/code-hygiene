@@ -1,7 +1,7 @@
 ---
 name: comment-quality
 description: "Use when writing or reviewing comments and docstrings — new, stale, or lacking WHY."
-version: 1.0.2
+version: 1.1.0
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -70,6 +70,20 @@ Removing a long-wrong comment mixed with logic change inflates diff. Do: separat
 ### GC-26 — Answer the reader's question in the caller's words
 
 A comment on selection/fallback logic opens with the decision as the caller would ask it ("which overload does this call join?"), answered in concrete verbs — *match, guess, fall back* — not the machinery's nouns (*preference, narrowing, count answer*). Test: hide the code; if the comment only parses once you know the implementation's terms, rewrite it in the call site's terms. The fallback branch names what is unknown and what is used instead — never "keep the X answer" without saying what X is and why it is kept.
+
+### GC-99 — Names and stored tokens mean something to a cold reader
+
+New identifiers, test names, and comments carry behavior words, never plan-stage labels (`S1a`, `R5d-2`), mutant IDs (`M43`, `M-s1-skip`), or letter-number fixtures (`C1`, `D`). A name the reader cannot decode without the author's session notes is a wrong name: `file_scope_import_target`, not `s5_import_target`; `Widget`, not `C1`.
+
+- Persisted strings are names with longer lives: row markers, edge kinds, and version tags outlive their authors — a cryptic prefix (`s5:`) ships a riddle to every database, while a word (`file:`) explains itself. Test and comment mentions of the token follow the same rule. Read the literal aloud — if it needs a decoder ring, spell it out.
+- Exempt only the code's own documented taxonomy: a rule or algorithm name used identically in code and prose (`R1`–`R5` vetoes with the enum beside them, C3, MRO terms). Everything else is renamed or justified in the message.
+- Catch it mechanically, every round — reviewers included. Grep the diff for the label shapes and clear each hit:
+  `grep -nE '\bS-?[0-9]|R[0-9][a-z0-9-]*\b|\bM(-[a-z0-9-]+|[0-9]+)|Killer|\b[A-Z][0-9]+\b|_[a-z][0-9]+_'`.
+  A hit that is not the documented taxonomy gets a behavior name before approve. Test: read each new name aloud cold — if it needs a glossary, rewrite.
+
+### GC-100 — Function comments are imperative sentences, not noun-phrase chains
+
+Write what it does, what it returns, and what the caller must do ("Return false if it did not block within 2s. The caller must still join it."). No noun phrases joined by semicolons ("Pin the calling thread on @cpu; 0 or an errno"). One or two short sentences; a derivation belongs in the changelog. Design comments that explain ordering may run long — only their sentences must stay short.
 
 ## Anti-patterns
 
