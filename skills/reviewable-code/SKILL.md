@@ -75,7 +75,7 @@ The index below is generated from the source skills by `scripts/build-master.py`
 | `references/plan-iteration-gate/successive-reviewers.md` | sending the plan to reviewers and driving the rounds (dispatch sections): briefs, resume rounds, lineage, escalation |
 | `references/plan-iteration-gate/direct-reviewer-rounds-resume-not-redispatch.md` | sending the plan to reviewers and driving the rounds (dispatch sections): briefs, resume rounds, lineage, escalation |
 | `references/plan-iteration-gate/single-lineage-discipline.md` | sending the plan to reviewers and driving the rounds (dispatch sections): briefs, resume rounds, lineage, escalation |
-| `references/plan-iteration-gate/kanban-plan-gated-review-chain.md` | sending the plan to reviewers and driving the rounds (dispatch sections): briefs, resume rounds, lineage, escalation |
+| `references/plan-iteration-gate/chained-plan-gated-review-chain.md` | sending the plan to reviewers and driving the rounds (dispatch sections): briefs, resume rounds, lineage, escalation |
 | `references/plan-iteration-gate/self-sustaining-iteration-chain-parent-drives-outer-loop.md` | sending the plan to reviewers and driving the rounds (dispatch sections): briefs, resume rounds, lineage, escalation |
 | `references/plan-iteration-gate/parallel-reviewers-blind-first-reconcile-after.md` | sending the plan to reviewers and driving the rounds (dispatch sections): briefs, resume rounds, lineage, escalation |
 | `references/plan-iteration-gate/live-amendments-to-a-running-plan.md` | sending the plan to reviewers and driving the rounds (dispatch sections): briefs, resume rounds, lineage, escalation |

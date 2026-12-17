@@ -52,7 +52,7 @@ WRITER_SECTIONS = ["intro", "trigger", "loop-5-questions-per-iteration",
     "related"]
 DISPATCH_SECTIONS = ["successive-reviewers",
     "direct-reviewer-rounds-resume-not-redispatch",
-    "single-lineage-discipline", "kanban-plan-gated-review-chain",
+    "single-lineage-discipline", "chained-plan-gated-review-chain",
     "self-sustaining-iteration-chain-parent-drives-outer-loop",
     "parallel-reviewers-blind-first-reconcile-after",
     "live-amendments-to-a-running-plan", "human-escalation-when-to-ask"]
