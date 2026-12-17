@@ -94,10 +94,12 @@ PHASES = [
         ("change-splitting", "judging whether the commit is the one agreed step: one mechanism, bisectable"),
         ("plan-iteration-gate", "the on-plan check: (c) missing/on-plan and (d) boundaries against the plan of record", ["c-is-something-missing-from-this-plan", "d-are-prerequisites-and-boundaries-explicit"]),
         ("factual-integrity", "verifying the commit's claims — numbers, hashes, quotes — against the tree"),
+        ("upstream-hygiene", "judging external-readiness: no private paths, hostnames, or internal names in message, comments, or diff"),
         ("llm-tells", "final pass over the commit message text before the verdict"),
         ("code-structure", "judging whether the shape under review is the right shape"),
         ("changelog-quality", "reviewing the committed message (hash-pinned)"),
-        ("comment-quality", "reviewing comments and docstrings in the change"),
+        ("comment-quality", "reviewing comments in the change under review"),
+        ("language-style-sampling", "judging whether comments and the commit message match the repo's sampled style"),
     ]),
     ("Hand off", [
         ("pre-commit-check", "final gate before push or PR (the commit is already local and reviewed)"),
