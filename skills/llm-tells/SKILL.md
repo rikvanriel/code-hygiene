@@ -1,7 +1,7 @@
 ---
 name: llm-tells
 description: "Use as a final pass before commit or PR, or when text sounds AI-generated. Strips AI tells from code, comments, changelogs."
-version: 1.1.0
+version: 1.1.1
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -42,7 +42,7 @@ Scope: text your patch adds/changes. Pre-existing prose out of scope — rewriti
 
 - [ ] Tagline / first paragraph / skill description defines by what repo/thing *isn't* ("kernel-free", "not X", "no Y", "non-Z") → rewrite to what it IS and provides (capability, installable via, outcome). History / exclusion belongs in CONTRIBUTING provenance or docs/references/<example>.md as worked example, not in README tagline or normative skill description.
 - [ ] Doc contains "This is not ...", "This repo is ...-free" in first 3 paragraphs → fix.
-- [ ] On fix, link to generic-principles "Positive framing" where rule encoded.
+- [ ] On fix, link to `references/generic-principles.md` "Positive framing", where the rule is encoded.
 
 Why: reader via search needs decide in 5 sec what they get. Defining by negation leaks internal history not actionable.
 

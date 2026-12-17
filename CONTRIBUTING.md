@@ -7,8 +7,8 @@ MIT — matches the origin of some integrated content.
 ## Single source principle
 
 - factual-integrity owns GC-01..GC-09 (never invent, TODO if unknown, verify vs diff, failure is not a value, content not status code, no absolute-safety claims).
-- changelog-quality owns GC-10..GC-19 (subject/body rules, credit for ported code).
-- comment-quality owns GC-20..GC-25 (WHY, density, source-at-definition, retraction drift).
+- changelog-quality owns GC-10..GC-19 (subject/body rules, credit for ported code) and GC-97..GC-98 (per-sentence plain-words test, renames sweep).
+- comment-quality owns GC-20..GC-25 (WHY, density, source-at-definition, retraction drift) and GC-99..GC-100 (cold-reader names and stored tokens, imperative comments).
 - change-splitting owns GC-30..GC-36 (logical change boundaries, rename/removal/bulk-edit completion).
 - code-structure owns GC-40..GC-48 (length signal, predicate naming, ownership clarity, one literal one home).
 - skill-authoring owns GC-50..GC-59 (trigger-first descriptions, tag vocabulary, new-skill checklist, rule reachability, scoped knowledge, one home per guidance, load-frequency splits).

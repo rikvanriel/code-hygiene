@@ -1,0 +1,124 @@
+---
+name: reviewable-code
+description: "Use when producing code, commits, plans, or reviews for humans. One install, all hygiene rules as references."
+version: 1.1.3
+author: code-hygiene contributors
+license: MIT
+platforms: [linux, macos, windows]
+metadata:
+  hermes:
+    tags: [changelog, comments, upstream, pull-request, amend, benchmark, handoff]
+    related_skills: [artifact-handoff, change-splitting, changelog-quality, code-structure, comment-quality, evidence-discipline, factual-integrity, language-style-sampling, llm-tells, plan-iteration-gate, pre-commit-check, project-discovery, repo-hygiene, self-review-gate, skill-authoring, socratic-spec, systematic-debugging, upstream-hygiene]
+---
+
+# Reviewable Code — the code-hygiene master skill
+
+You are reading this because only one hygiene entry point can be loaded, or loading skills by name is unreliable in your agent. This skill is the whole code-hygiene rule set in one install: the core rules inline below, and every individual skill bundled under `references/`, loaded on demand by path.
+
+If your agent loads individual skills by name reliably, prefer those skills directly and skip this bundle — same rules, less duplication. Load this bundle *instead of* the individual hygiene skills, never in addition to them.
+
+## Core rules (inline; canonical text lives in the named skill)
+
+- Commit subject: ≤50 characters, problem-first, present tense; body opens with the problem and current behaviour, then cause, then the fix and its invariant (`changelog-quality` GC-10/GC-11).
+- Every number in a message or report states its setup and comparison target; verify every hash, count, and claim against the tree before writing it (`factual-integrity`, `evidence-discipline`).
+- Comments explain WHY and the invariant, in the current state's terms — never what the code does, never history (`comment-quality` GC-20).
+- Names and stored tokens mean something to a cold reader; grep the diff for plan-stage labels (`comment-quality` GC-99).
+- Plain words, defined at first use; one term, one meaning; actor + action + object in every sentence (`changelog-quality` GC-97, `comment-quality` GC-99).
+- Small, checkable changes: one purpose per commit, each step leaves the tree working with its own test (`change-splitting`).
+- No private paths, hostnames, internal tooling, or cross-project references in anything external (`upstream-hygiene`, `comment-quality` GC-24).
+- Plans iterate through five questions — wrong, better way, missing, boundaries, plain words — until a clean sweep (`plan-iteration-gate`).
+- Run the project's gates before committing, and re-run them after every amend (`pre-commit-check`).
+- Self-review before any non-trivial final output; a reviewer verdict is pinned to the exact hash it reviewed (`self-review-gate`).
+
+## Loading references by phase
+
+The index below is generated from the source skills by `scripts/build-master.py` — one file per skill under `references/`, grouped by project phase. Rules:
+
+1. Before starting a phase, load that phase's set in the order listed. Entering a later phase mid-task (plan done, now implementing; code done, now reviewing) loads its set at that moment — do not wait for a new task. Looping back after review — findings sending you to plan or implement again — counts as entering that phase: load its set then, if not already loaded.
+2. Loading is cumulative across phases: once loaded, a reference stays loaded for the rest of the task. Nothing unloads mid-task.
+3. Self-check before you act: name your current phase and the references you loaded for it. A phase started without its set means stop and load it now.
+4. Cite rules by ID (GC-NN and friends) in your output when a finding or a fix depends on one — the IDs are stable across the bundle and the individual skills.
+
+## Index — load on demand
+
+<!-- BEGIN GENERATED INDEX (scripts/build-master.py; do not edit by hand) -->
+
+### Phase: Discover / spec
+
+| Load this reference | Why now |
+|---|---|
+| `references/project-discovery.md` | starting in an unfamiliar repo or area |
+| `references/systematic-debugging.md` | a bug fix: root cause before planning |
+| `references/socratic-spec.md` | the goal is ambiguous; clarify it before planning |
+| `references/language-style-sampling.md` | sampling the repo's local style once, before writing anything |
+
+### Phase: Plan
+
+| Load this reference | Why now |
+|---|---|
+| `references/plan-iteration-gate.md` | drafting or refining a plan until writer and reviewer agree |
+| `references/change-splitting.md` | drafting the plan as small separately-testable steps, agreed with reviewers before implementing |
+| `references/evidence-discipline.md` | gate numbers and premises measured, not asserted |
+| `references/factual-integrity.md` | every plan claim about existing code verified against the tree |
+
+### Phase: Implement
+
+| Load this reference | Why now |
+|---|---|
+| `references/code-structure.md` | the shape is unclear: long or deep functions, unclear ownership |
+| `references/comment-quality.md` | commenting new code as you write it, not only in the later write-up |
+| `references/change-splitting.md` | splitting the work into small, separately testable changes |
+| `references/systematic-debugging.md` | fixing a bug: root-cause before fixing |
+| `references/repo-hygiene.md` | deciding where new files and data live in the tree |
+| `references/evidence-discipline.md` | measuring anything while building |
+
+### Phase: Write comments / draft commit message
+
+| Load this reference | Why now |
+|---|---|
+| `references/comment-quality.md` | writing or changing code comments and docstrings |
+| `references/changelog-quality.md` | drafting the commit message, PR body, or cover letter |
+| `references/language-style-sampling.md` | applying the sampled style to comments and the commit message |
+| `references/upstream-hygiene.md` | the change goes to an external project |
+| `references/factual-integrity.md` | numbers, hashes, and claims in the message verified against the tree |
+
+### Phase: Measure / validate
+
+| Load this reference | Why now |
+|---|---|
+| `references/evidence-discipline.md` | benchmarking or validating against ground truth; setup stated with every number |
+| `references/factual-integrity.md` | verifying every reported number, hash, and claim |
+
+### Phase: Commit locally + review
+
+| Load this reference | Why now |
+|---|---|
+| `references/self-review-gate.md` | commit locally first, then judge the whole commit — message and diff together — pinned to its hash |
+| `references/change-splitting.md` | judging whether the commit is the one agreed step: one mechanism, bisectable |
+| `references/factual-integrity.md` | verifying the commit's claims — numbers, hashes, quotes — against the tree |
+| `references/llm-tells.md` | final pass over the commit message text before the verdict |
+| `references/code-structure.md` | judging whether the shape under review is the right shape |
+| `references/changelog-quality.md` | reviewing the committed message (hash-pinned) |
+| `references/comment-quality.md` | reviewing comments and docstrings in the change |
+
+### Phase: Hand off
+
+| Load this reference | Why now |
+|---|---|
+| `references/pre-commit-check.md` | final gate before push or PR (the commit is already local and reviewed) |
+| `references/upstream-hygiene.md` | submission gate: nothing leaves without a human |
+| `references/llm-tells.md` | final pass over outbound text before sending |
+| `references/artifact-handoff.md` | delivering the result to a person or the next agent |
+
+### Phase: Edit a skill
+
+| Load this reference | Why now |
+|---|---|
+| `references/skill-authoring.md` | writing, editing, or reviewing a skill file |
+
+
+<!-- END GENERATED INDEX -->
+
+## Maintaining this bundle
+
+The individual skills under `skills/` are canonical; this bundle is generated (pattern: `skill-authoring` GC-63). Edit a source skill, then run `scripts/build-master.py` (in a checkout of this repo) and commit the regenerated `references/`, index, and manifest rows together. `scripts/check-hygiene.sh` fails on a stale bundle.

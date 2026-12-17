@@ -1,7 +1,7 @@
 ---
 name: plan-iteration-gate
 description: "Use when refining a draft plan, stuck iterating, or deciding whether to escalate to a human. Converges via 5Q loop."
-version: 1.4.0
+version: 1.4.2
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -164,11 +164,15 @@ Brief carries: plan path + rev, prior verdicts (one line each on what changed), 
 
 **Brief shape puts location first:** repo path (read-only; no writes), plan path + rev, key files, the exact question, the verdict format. A reviewer that must hunt for the tree burns its run locating the plan instead of reviewing it. The same brief shape serves direct rounds below.
 
+**Per-commit verdicts carry an on-plan line:** ON-PLAN, or OFF-PLAN naming the goal or step it fails to serve and whether the premise died (re-plan first) or the implementation deviated (fix the commit). The reviewer flags drift; choosing re-plan versus proceed stays with the plan owner.
+
 **Scope re-review after a rewrite uses range-diff, not re-reading:** `git range-diff <base>..<old> <base>..<new>` — commits marked `=` keep their verdicts and are skipped; `!` commits get re-review; added and dropped commits are listed explicitly, never silently absorbed. A claimed message-only amend is proven by an empty old-tip vs new-tip tree diff (or identical per-commit patches modulo offsets) — exhibit the empty diff, do not assert it.
 
 **First-round briefs present finalists, not just the winner — when the choice is genuinely unclear** (top scores within noise, disagreement on effectiveness/simplicity/generality, or an irreversible downstream step depends on the pick). Present 2–4 finalists, one block each: mechanism, predicted failure, cheapest deciding test, what evidence flips the choice. Ask the reviewer to rank, name any missing family, and state the deciding evidence. Alternatives solve the same goal/spec — a different-problem alternative is scope creep. Padded variants sharing one failure mode are not finalists. Later rounds converge: chosen path + the discarded-approaches list only; re-open an alternative only on new evidence invalidating a premise it rested on. Clear choice → winner + one-line discarded list, no forced balance.
 
 Dispatch via kanban to the `reviewer` profile (pin model + provider explicitly, `goal_mode=true` for open-ended rounds) — the board persists verdicts across context windows. Parent self-review does NOT satisfy external approval: every commit in an unpushed stack needs a reviewer verdict pinned to its exact hash; any amend (even message-only) moves the hash — re-confirm by range-diff against the approved tip, then present amended hashes for owner review. Standing reviewer requirements live in the reviewer profile's memory, not each brief (one write, every round inherits it) — but a profile-memory rule binds only tasks dispatched through that profile; other routes need the brief text.
+
+**Verdict words are fixed:** a review verdict is APPROVE, APPROVE-WITH-CHANGES, or CHANGES — in every round, paper or code. GO / NO-GO is reserved for measurement gates (uplift, effect size), never for a review verdict.
 
 Final-round brief sets the convergence bar: APPROVE iff the fold (= the applied fixes) is faithful and nothing remains that changes outcome or risk; APPROVE-WITH-CHANGES only for genuinely new findings. Lead with fold verification — quote each prior required change, confirm it landed as meant; a softened, misread, or dropped fold is itself a finding. Also hunt sibling holes: did the last fix create a new one? Look for a close-out relabelled under the original target name; a gate formula still hardcoding a nominal denominator; a worked example with unstated assumptions; a conditional claim now stated unconditionally. A fix-up that closes one hole and opens a sibling is CHANGES, not near-GO.
 
@@ -179,7 +183,7 @@ Final-round brief sets the convergence bar: APPROVE iff the fold (= the applied 
 Fallback when the kanban reviewer profile isn't spawnable or the plan lives off-board — equivalent, and cheaper (session keeps prior verdicts):
 
 1. Round 1: `hermes -p reviewer chat --query-file <brief> --oneshot` backgrounded with notify; brief points at the plan file, asks full read + verdict.
-2. Next rounds: `--resume <session-id>`, brief lists fold items by name, asks reviewer to verify each (quote new file:line), return GO or only still-open items. Never a full re-review round 3+ — it re-litigates closed points.
+2. Next rounds: `--resume <session-id>`, brief lists fold items by name, asks reviewer to verify each (quote new file:line), return APPROVE or only still-open items. Never a full re-review round 3+ — it re-litigates closed points.
 3. After applying fixes, confirm folds landed with a terminal check (grep/sed). The file viewer may serve stale cached text after a rewrite; when viewer and terminal disagree, trust the terminal.
 
 ### Single lineage discipline
@@ -196,7 +200,7 @@ For detailed plans across several projects, iterated until writer and reviewer a
 
 Outcome contract in the card body, so the loop perpetuates itself:
 
-- GO: `kanban_complete` with verdict. Implementation is a separate card — create only if clearly the intended next step, else name it in the summary.
+- APPROVE: complete the card with the verdict. Implementation is a separate card — create only if clearly the intended next step, else name it in the summary.
 - CHANGES: findings as a comment, then next writer-revision card + next reviewer card (gated on the revision). Each revision a full replacement, not a patch note; each review marks every prior item closed/open/disputed-with-evidence.
 - Unanswerable blocking objection: `kanban_block(kind=needs_input)` — the only outcome that wakes the parent.
 

@@ -1,7 +1,7 @@
 ---
 name: self-review-gate
-description: "Use before final output on non-trivial work, or before irreversible or externally visible steps. Checks errors, better ways, missing pieces."
-version: 1.2.0
+description: "Use before final output on non-trivial work, or before irreversible or externally visible steps. Checks wrong, better ways, missing, positive framing, and cuts."
+version: 1.4.1
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -13,9 +13,21 @@ metadata:
 
 # Self-Review Gate — Two Gates
 
-Use on every non-trivial task. No extra tool call — run in your own reasoning before final output / commit.
+Use on every non-trivial task, before final output, commit, or PR. Run it in a clean context when one is reachable (next section); otherwise in your own reasoning.
+
+## Run the review in a clean context when you can
+
+A reviewer who shares your reasoning shares your blind spots: re-deriving a claim the same way approves the same wrong number (Gate 1a). So, in order of preference:
+
+1. **A different model** — one or two reviewers, when reachable. Give each only the artifact under review, the exact question, and this checklist — not your reasoning, your plan, or what you expect it to find.
+2. **A sub-agent or separate session** on the same model, with the same brief shape: artifact + exact question + checklist, nothing else.
+3. **Your own reasoning**, as in the gates below, when no clean-context reviewer is reachable.
+
+Clean-context reviewers get the artifact as produced — the diff, the draft text, the measured output — never your summary of it. A verdict is pinned to the exact artifact reviewed: if the artifact changes, redo the review or name the changed part and re-review that. Disagreement between reviewers is a finding to resolve with evidence, not a vote to average. (Plan-scale reviews: `plan-iteration-gate`, Parallel reviewers.)
 
 ## Gate 1 — Self-Review (before final output, commit, PR)
+
+Leg letters are this gate's own and collide with plan-iteration-gate's loop (its (d) is boundaries, its (e) plain words; here (d) is positive framing, (e) the cut test). Cite the skill with the leg: SRG (d) is not PIG (d).
 
 ### (a) What's wrong? Try to break your draft
 
@@ -28,22 +40,20 @@ Use on every non-trivial task. No extra tool call — run in your own reasoning 
 
 ### (b) Is there a materially better way?
 
-Same definition as plan-iteration Gate (b): not just split — arch, tradeoff, reuse, ordering, cost.
+Same definition as plan-iteration Gate (b), including its enumeration rule — do not run a weaker variant here:
 
-Concrete alternatives to test:
-- Simpler arch / fewer moving parts / existing generic in repo already does it.
-- Cheaper/stronger tradeoff (batch vs per-item, push vs poll).
-- Parallelizable vs serialized, earlier signal via ordering.
-- Existing lib/upstream already provides.
-- Representation change removes seam that forced complexity.
+- Enumerate before judging: 6–24 mechanism-distinct families (not parameter settings), each one line: mechanism, predicted failure, cheapest deciding test. Score effectiveness, simplicity, generality/applicability, plus risk, reversibility, cost-to-falsify. Keep the discarded list. Stakes scale the count: a trivial choice is one line.
+- Then the tradeoff test: is any enumerated alternative materially better on arch, cost, reuse, ordering, or representation — not just split?
 
-If genuinely none beats chosen tradeoff, state explicitly why — with tradeoff (correctness/simplicity/cost/robustness), not assertion.
+If genuinely none beats the chosen tradeoff, state explicitly why — with the tradeoff (correctness/simplicity/cost/robustness), not assertion.
 
 For code: critique given approach — don't redesign goal. An alternative solving different problem is scope creep.
 
 ### (c) Is something missing?
 
 Question (c) per feedback — most common plan/code failures are absence.
+
+- **On-plan:** if a plan exists, does this change advance the plan's stated goal, in the planned order? A correct change that does neither is a finding — name the plan step it serves or fails to serve. If it serves none, say which: the plan premise died (route back to plan iteration) or the implementation deviated (fix the change). No plan: judge against the goal in the brief, in one line.
 
 For code:
 - Rollback, cleanup, ownership transfer, error-path deref before acquire, lock pairing, fallback when feature flag off?
@@ -81,12 +91,13 @@ Do not stop at one review. Loop until converged:
 2. (b) Is there a materially better way? (simpler arch, cheaper/stronger tradeoff, parallelizable, existing generic mechanism, different representation, DRY — wording MUST be "better way", not "better split" per fix)
 3. (c) Is something missing from this plan? (rollback/cleanup, ownership transfer, non-interference verification, boundary/capacity checks, empty/concurrent/re-entry cases, observability per step, failure notification, who owns decision when ambiguous, what unblocks downstream)
 4. (d) Are prerequisites and boundaries explicit? Positive framing included: Goal says what it IS and provides (capability, checkable outcome) not list of excluded origins; non-goals link to provenance.
+5. (e) Simple words, unambiguous? (plain words first, jargon defined at first use, one term one meaning, actor + action + object, numbers with unit and comparison target; restatement test — a fresh reader restates each load-bearing claim, any restatement needing a guess is a finding. Full rule: plan-iteration-gate (e).)
 
-Plan passes if (a)..(d) all PASS. Patch plan. Re-ask (a)..(d) on patched plan.
+Plan passes if (a)..(e) all PASS. Patch plan. Re-ask (a)..(e) on patched plan.
 
 Observable signals: log/metric/probe per long-running step so correctness (right thing/right params/right place) and non-interference (existing workload still correct) both checkable.
 
-**Converged = one full iteration with no new finding across (a)..(d).** Iterating on plan is cheap; iterating on implementation wastes cycles.
+**Converged = one full iteration with no new finding across (a)..(e).** Iterating on plan is cheap; iterating on implementation wastes cycles.
 
 Watch trend, not count. Findings shrinking each round → converging regardless of iteration count. Findings recurring at same scale or structural → wrong altitude, escalate/rescope/restart instead of grinding.
 
@@ -146,4 +157,4 @@ Flow: socratic closes → plan-iteration re-opens only when plan can't proceed w
 - project-discovery (Step 0) for upstream rules that bound plan.
 - llm-tells as post-pass after Gate 1 — includes positive framing "defines by negation" check.
 - plan-iteration-gate standalone when you want loop definition without Gate1 — keep (b) wording in sync: "materially better way".
-- generic-principles "Positive framing" section — where rule is encoded.
+- `references/generic-principles.md`, "Positive framing" section — where the rule is encoded.

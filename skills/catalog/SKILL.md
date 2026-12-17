@@ -1,7 +1,7 @@
 ---
 name: catalog
 description: "Use when starting work in an unfamiliar repo, setting up hygiene skills, or unsure which skills a task needs. Recommends and installs a subset."
-version: 1.1.0
+version: 1.2.0
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -32,11 +32,12 @@ Use when user says "set up hygiene", "make my AI write better PRs", "what skills
 
 3. Recommend 5-7 core + 2-3 references based on answers:
 
+   One install wanted, or the agent loads skills poorly: `reviewable-code` alone — the default (every rule bundled as references, loaded by project phase). The per-skill picks below suit agents that load skills by name.
    Always unless personal repo only: `upstream-hygiene` + `factual-integrity`
    CLI/library: + `comment-quality` + `code-structure` + `changelog-quality` + `change-splitting`
    Ambiguous task incoming: + `socratic-spec` + `plan-iteration-gate` + `systematic-debugging`
    PRs to OSS: + `project-discovery` + `pre-commit-check`
-   Pre-commit self-check: `self-review-gate` 4Q (a) wrong (b) better way (c) missing (d) boundaries + `llm-tells`
+   Pre-commit self-check: `self-review-gate` 5Q (a) wrong (b) better way (c) missing (d) boundaries (e) plain words + `llm-tells`
    New language/project with sparse style: + `language-style-sampling` + ref `google-eng-practices`
    Conventional commits detected: ref `conventional-commits` + `lint-chain`
    Stacked PR workflow: ref `stacked-pr` + core `change-splitting`
@@ -72,12 +73,13 @@ Use when user says "set up hygiene", "make my AI write better PRs", "what skills
 Invoke: ./scripts/install.sh --install <list>
 ```
 
-## Verification — 4Q
+## Verification — 5Q
 
 (a) Wrong? Does catalog list skill that doesn't exist on disk, invents description, or violates upstream-hygiene placeholder-only?
 (b) Better way? Existing generic mechanism — project already has AGENTS.md with rules — reuse and extend not duplicate? State if none beats with tradeoff.
 (c) Missing? Rollback plan if install overwrites existing AGENTS.md, observability per install step (file exists + content hash), failure notification if skill dir not writable, what unblocks downstream (PR creation), what stays out of scope (full language lint config).
 (d) Boundaries explicit? Which skills core vs reference cliff notes not vendored, dep version pinned, which checks org-specific private overlay `~/.config/hygiene/extra-check.sh`, scope positive: "provides installable skills + probe + confirmation, not auto-install".
+(e) Simple words, unambiguous? Recommendation text a cold reader can restate without guessing (plan-iteration-gate (e)).
 
 ## Anti-patterns
 
@@ -90,4 +92,4 @@ Invoke: ./scripts/install.sh --install <list>
 
 - `project-discovery` Step0 finds upstream CONTRIBUTING that bounds recommendation.
 - `upstream-hygiene` owns banned classes — verification gate uses its check-hygiene.sh.
-- `self-review-gate` 4Q own recommendation before presenting.
+- `self-review-gate` 5Q own recommendation before presenting.
