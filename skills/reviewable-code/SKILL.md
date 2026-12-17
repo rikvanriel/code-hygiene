@@ -1,7 +1,7 @@
 ---
 name: reviewable-code
 description: "Use when producing code, commits, plans, or reviews for humans. One install, all hygiene rules as references."
-version: 1.0.1
+version: 1.1.0
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -49,7 +49,7 @@ The index below is generated from the source skills by `scripts/build-master.py`
 |---|---|
 | `references/project-discovery.md` | starting in an unfamiliar repo or area |
 | `references/socratic-spec.md` | the goal is ambiguous; clarify it before planning |
-| `references/language-style-sampling.md` | matching an unfamiliar codebase's local style |
+| `references/language-style-sampling.md` | sampling the repo's local style once, before writing anything |
 
 ### Phase: Plan
 
@@ -68,12 +68,13 @@ The index below is generated from the source skills by `scripts/build-master.py`
 | `references/repo-hygiene.md` | deciding where new files and data live in the tree |
 | `references/evidence-discipline.md` | measuring anything while building |
 
-### Phase: Write comments / commit message
+### Phase: Write comments / draft commit message
 
 | Load this reference | Why now |
 |---|---|
 | `references/comment-quality.md` | writing or changing code comments and docstrings |
-| `references/changelog-quality.md` | writing the commit message, PR body, or cover letter |
+| `references/changelog-quality.md` | drafting the commit message, PR body, or cover letter |
+| `references/language-style-sampling.md` | applying the sampled style to comments and the commit message |
 | `references/upstream-hygiene.md` | the change goes to an external project |
 | `references/factual-integrity.md` | numbers, hashes, and claims in the message verified against the tree |
 
@@ -84,22 +85,22 @@ The index below is generated from the source skills by `scripts/build-master.py`
 | `references/evidence-discipline.md` | benchmarking or validating against ground truth; setup stated with every number |
 | `references/factual-integrity.md` | verifying every reported number, hash, and claim |
 
-### Phase: Review
+### Phase: Commit locally + review
 
 | Load this reference | Why now |
 |---|---|
-| `references/self-review-gate.md` | before any non-trivial final output, and when reviewing someone else's change |
-| `references/llm-tells.md` | final pass over the text under review before the verdict |
+| `references/self-review-gate.md` | commit locally first, then judge the whole commit — message and diff together — pinned to its hash |
+| `references/llm-tells.md` | final pass over the commit message text before the verdict |
 | `references/code-structure.md` | judging whether the shape under review is the right shape |
-| `references/changelog-quality.md` | reviewing a commit message or PR body |
+| `references/changelog-quality.md` | reviewing the committed message (hash-pinned) |
 | `references/comment-quality.md` | reviewing comments and docstrings in the change |
 
-### Phase: Commit / hand off
+### Phase: Hand off
 
 | Load this reference | Why now |
 |---|---|
-| `references/pre-commit-check.md` | before any commit or push |
-| `references/upstream-hygiene.md` | final external-eyes pass over message, comments, and diff |
+| `references/pre-commit-check.md` | final gate before push or PR (the commit is already local and reviewed) |
+| `references/upstream-hygiene.md` | submission gate: nothing leaves without a human |
 | `references/llm-tells.md` | final pass over outbound text before sending |
 | `references/artifact-handoff.md` | delivering the result to a person or the next agent |
 
@@ -111,24 +112,24 @@ The index below is generated from the source skills by `scripts/build-master.py`
 
 ### Appendix: every reference by phase
 
-- `references/artifact-handoff.md` — Commit / hand off
+- `references/artifact-handoff.md` — Hand off
 - `references/change-splitting.md` — Implement
-- `references/changelog-quality.md` — Write comments / commit message, Review
-- `references/code-structure.md` — Implement, Review
-- `references/comment-quality.md` — Write comments / commit message, Review
+- `references/changelog-quality.md` — Write comments / draft commit message, Commit locally + review
+- `references/code-structure.md` — Implement, Commit locally + review
+- `references/comment-quality.md` — Write comments / draft commit message, Commit locally + review
 - `references/evidence-discipline.md` — Implement, Measure / validate
-- `references/factual-integrity.md` — Plan, Write comments / commit message, Measure / validate
-- `references/language-style-sampling.md` — Discover / spec
-- `references/llm-tells.md` — Review, Commit / hand off
+- `references/factual-integrity.md` — Plan, Write comments / draft commit message, Measure / validate
+- `references/language-style-sampling.md` — Discover / spec, Write comments / draft commit message
+- `references/llm-tells.md` — Commit locally + review, Hand off
 - `references/plan-iteration-gate.md` — Plan
-- `references/pre-commit-check.md` — Commit / hand off
+- `references/pre-commit-check.md` — Hand off
 - `references/project-discovery.md` — Discover / spec
 - `references/repo-hygiene.md` — Implement
-- `references/self-review-gate.md` — Review
+- `references/self-review-gate.md` — Commit locally + review
 - `references/skill-authoring.md` — Edit a skill
 - `references/socratic-spec.md` — Discover / spec
 - `references/systematic-debugging.md` — Implement
-- `references/upstream-hygiene.md` — Write comments / commit message, Commit / hand off
+- `references/upstream-hygiene.md` — Write comments / draft commit message, Hand off
 
 <!-- END GENERATED INDEX -->
 

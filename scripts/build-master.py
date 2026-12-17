@@ -37,7 +37,7 @@ PHASES = [
     ("Discover / spec", [
         ("project-discovery", "starting in an unfamiliar repo or area"),
         ("socratic-spec", "the goal is ambiguous; clarify it before planning"),
-        ("language-style-sampling", "matching an unfamiliar codebase's local style"),
+        ("language-style-sampling", "sampling the repo's local style once, before writing anything"),
     ]),
     ("Plan", [
         ("plan-iteration-gate", "drafting or refining a plan until writer and reviewer agree"),
@@ -50,9 +50,10 @@ PHASES = [
         ("repo-hygiene", "deciding where new files and data live in the tree"),
         ("evidence-discipline", "measuring anything while building"),
     ]),
-    ("Write comments / commit message", [
+    ("Write comments / draft commit message", [
         ("comment-quality", "writing or changing code comments and docstrings"),
-        ("changelog-quality", "writing the commit message, PR body, or cover letter"),
+        ("changelog-quality", "drafting the commit message, PR body, or cover letter"),
+        ("language-style-sampling", "applying the sampled style to comments and the commit message"),
         ("upstream-hygiene", "the change goes to an external project"),
         ("factual-integrity", "numbers, hashes, and claims in the message verified against the tree"),
     ]),
@@ -60,16 +61,16 @@ PHASES = [
         ("evidence-discipline", "benchmarking or validating against ground truth; setup stated with every number"),
         ("factual-integrity", "verifying every reported number, hash, and claim"),
     ]),
-    ("Review", [
-        ("self-review-gate", "before any non-trivial final output, and when reviewing someone else's change"),
-        ("llm-tells", "final pass over the text under review before the verdict"),
+    ("Commit locally + review", [
+        ("self-review-gate", "commit locally first, then judge the whole commit — message and diff together — pinned to its hash"),
+        ("llm-tells", "final pass over the commit message text before the verdict"),
         ("code-structure", "judging whether the shape under review is the right shape"),
-        ("changelog-quality", "reviewing a commit message or PR body"),
+        ("changelog-quality", "reviewing the committed message (hash-pinned)"),
         ("comment-quality", "reviewing comments and docstrings in the change"),
     ]),
-    ("Commit / hand off", [
-        ("pre-commit-check", "before any commit or push"),
-        ("upstream-hygiene", "final external-eyes pass over message, comments, and diff"),
+    ("Hand off", [
+        ("pre-commit-check", "final gate before push or PR (the commit is already local and reviewed)"),
+        ("upstream-hygiene", "submission gate: nothing leaves without a human"),
         ("llm-tells", "final pass over outbound text before sending"),
         ("artifact-handoff", "delivering the result to a person or the next agent"),
     ]),
