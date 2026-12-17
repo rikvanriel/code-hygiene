@@ -11,4 +11,3 @@ Applies to the plan and everything it produces (changelogs, comments, commit/PR 
 - **Numbers carry unit, value, and comparison target:** not "large", "soon", or "nearby" without the threshold they're compared against.
 - **Scoped absolutes:** every/always/never state their condition; a negation states what IS true instead.
 - **Restatement test:** a fresh reader restates each load-bearing claim in their own words. A restatement that differs from the text, or needs a guess, is a finding — rewrite until the restatement is forced. An ambiguous term blocks the clean sweep like any other finding.
-

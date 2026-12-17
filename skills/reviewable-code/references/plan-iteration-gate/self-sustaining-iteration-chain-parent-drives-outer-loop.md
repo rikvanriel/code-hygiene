@@ -15,4 +15,3 @@ Parent job = outer loop only: check what already exists before creating anything
 **Salvage a dead worker's partial output into the next brief.** Restarting from zero discards banked work and re-pays for the same findings.
 
 **No-progress guard:** a chain that produces a revision with no verdict change — same findings still open, no new evidence — is stuck, not iterating. Stop queueing rounds and escalate with the repeated finding named. Count rounds with no movement, not just total rounds; three movement-free rounds is a deadlock, not diligence.
-

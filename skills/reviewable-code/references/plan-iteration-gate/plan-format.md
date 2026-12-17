@@ -20,4 +20,3 @@ Open Qs (0 if socratic done, else triggers)
 ```
 
 **Goals positive-framed:** say what it provides (capability, checkable outcome), not a list of excluded origins ("kernel-free, not X" is bad; "installable skills + installer probing ~/.claude/, ~/.hermes/, AGENTS.md behind a confirmation gate" is good). Exclusion history belongs in CONTRIBUTING provenance or a references doc.
-

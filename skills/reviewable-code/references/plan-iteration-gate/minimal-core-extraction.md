@@ -11,4 +11,3 @@ When a plan is too big for any reviewer to take whole, extract the smallest core
 3. Review the core with one question: does it ship alone, or does it secretly drag parked complexity back in? A strengthening that removes machinery is in; one that re-adds a parked stream is scope creep.
 4. Build with the core behind a default-off flag: failure demo (off) and fix demo (on) from one binary; the flag is the rollback.
 5. Re-run review after any simplification — a smaller plan can lose a load-bearing part while looking cleaner.
-

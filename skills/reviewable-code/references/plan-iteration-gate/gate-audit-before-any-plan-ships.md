@@ -21,4 +21,3 @@ Every gate, test, and acceptance number must be able to FAIL for the reason it c
 - **Asserted ≠ measured:** a cert/plan boolean claiming a measured property must name its number or be renamed asserted-not-measured; an adverse metric already computed in the same artifact is wired to FAIL, not logged beside a passing claim.
 - **Pin the environment** (interpreter/build/seed) for any build-sensitive numeric gate; near-threshold under one build and far under another = unenforceable until pinned in the check itself.
 - **Correlated gates count once:** same estimator, same segments = one evidence, not two — state it. Pre-write the decision rule (which outcome routes to which leg, incl. explicit stop/no-change fallback); check sampling power per bin — an underpowered bin reads "not resolved", never the fallback by default.
-

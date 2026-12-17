@@ -15,4 +15,3 @@ Failure modes: tight loops, unbounded state/queue growth, stale handles, injecte
 **Voided premise:** when ground truth voids an assumption mid-iteration, list which conclusions fall and which survive; rebuild only on the survivors, and say so in the plan.
 
 **Automation:** anything that changes state ships in observe-only (dry-run) mode first. The human sees the proposed diff before anything is applied. When a probe that was refusing a harmful behaviour is fixed, it starts log-only ("cert-only"): it records the reading and changes nothing. Turning it on is a separate step, gated on re-checking the gated field for each case/band. The log-only pass must not break the probe it rides on: if it fails, log absent/None and continue. Pin that with a test where the diagnostic raises.
-

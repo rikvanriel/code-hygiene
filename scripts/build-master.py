@@ -231,7 +231,8 @@ def reference_files(name, splits):
             f"Source: `skills/{name}/SKILL.md` (version {version}). "
             "Loaded on demand by the reviewable-code master skill.\n\n"
         )
-        return {MASTER / "references" / f"{name}.md": header + body.lstrip("\n")}
+        return {MASTER / "references" / f"{name}.md":
+                (header + body.lstrip("\n")).rstrip("\n") + "\n"}
     files = {}
     for slug, heading, chunk in split_sections(body):
         header = (
@@ -239,7 +240,8 @@ def reference_files(name, splits):
             f"{heading!r}. Do not edit; edit source and regenerate. -->\n\n"
             f"# {name} — {heading.lstrip('# ').strip()}\n\n"
         )
-        files[MASTER / "references" / name / f"{slug}.md"] = header + chunk
+        files[MASTER / "references" / name / f"{slug}.md"] = \
+            (header + chunk).rstrip("\n") + "\n"
     return files
 
 

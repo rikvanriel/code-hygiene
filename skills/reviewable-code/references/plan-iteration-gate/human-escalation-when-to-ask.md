@@ -15,4 +15,3 @@ Ask only on these triggers (+ implicit from (c)/(d)/(e); keeps the role disjoint
 5. Implicit: a boundary only a human can settle (rollback downtime acceptable? canary %?) — convert to (1) or (2) with options.
 
 How to ask: one sentence of blocked context; 2–4 concrete options with tradeoff (correctness/simplicity/cost); recommendation + what happens; what is blocked until answered.
-

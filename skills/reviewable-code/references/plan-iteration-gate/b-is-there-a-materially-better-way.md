@@ -26,4 +26,3 @@ Check against the survivors:
 - **Static family first:** before building a measured/runtime correction, test the static family (an analytic/calibration/sync fix inside existing machinery; zero runtime cost). Correlate the residual at each instant with the candidate static drivers (rate, constant offset, depth/geometry). A residual that tracks a rate or sits constant is a static misfit — the runtime family then dies unbuilt.
 
 Critique the given approach; don't redesign the goal. An alternative solving a different problem is scope creep. Skip only for trivial one-liners.
-

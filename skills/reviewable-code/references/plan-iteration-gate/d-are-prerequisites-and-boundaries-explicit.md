@@ -11,4 +11,3 @@
 - Irreversible step guarded (backup, flag, canary, confirmation)?
 - Existing tests/build listed as non-interference signal (command + expected)?
 - Scope limits written (what this plan does NOT do, and why)?
-

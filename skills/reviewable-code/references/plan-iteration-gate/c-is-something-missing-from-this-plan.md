@@ -17,4 +17,3 @@ Most plan failures are absences:
 - Out of scope + why (non-goals carry-over)
 
 Missing-but-required-for-safe/verifiable = a finding, not a nicety.
-

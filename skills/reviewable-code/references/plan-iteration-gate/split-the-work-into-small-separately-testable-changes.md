@@ -12,4 +12,3 @@ Each plan step is one mechanism that a reviewer can check on its own. Commit-lev
 - **Order by dependency, then risk.** No step needs a later step to work. Cheapest deciding test and de-risking probe first: earliest signal, cheapest stop.
 - **Each step rolls back alone.** Its own flag, or revert-safe against its parent. If reverting step N breaks later steps, the plan says so and orders accordingly.
 - **Split test:** for this step alone, can the reviewer state what changed, which test proves it, and how to undo it? Any answer that needs the next step means split further.
-
