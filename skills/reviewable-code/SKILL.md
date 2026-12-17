@@ -1,7 +1,7 @@
 ---
 name: reviewable-code
 description: "Use when producing code, commits, plans, or reviews for humans. One install, all hygiene rules as references."
-version: 1.0.0
+version: 1.0.1
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -34,7 +34,7 @@ If your agent loads individual skills by name reliably, prefer those skills dire
 
 The index below is generated from the source skills by `scripts/build-master.py` — one file per skill under `references/`, grouped by project phase. Rules:
 
-1. Before starting a phase, load that phase's set in the order listed. Entering a later phase mid-task (plan done, now implementing; code done, now reviewing) loads its set at that moment — do not wait for a new task.
+1. Before starting a phase, load that phase's set in the order listed. Entering a later phase mid-task (plan done, now implementing; code done, now reviewing) loads its set at that moment — do not wait for a new task. Looping back after review — findings sending you to plan or implement again — counts as entering that phase: load its set then, if not already loaded.
 2. Loading is cumulative across phases: once loaded, a reference stays loaded for the rest of the task. Nothing unloads mid-task.
 3. Self-check before you act: name your current phase and the references you loaded for it. A phase started without its set means stop and load it now.
 4. Cite rules by ID (GC-NN and friends) in your output when a finding or a fix depends on one — the IDs are stable across the bundle and the individual skills.
