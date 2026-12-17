@@ -1,7 +1,7 @@
 ---
 name: self-review-gate
 description: "Use before final output on non-trivial work, or before irreversible or externally visible steps. Checks wrong, better ways, missing, positive framing, and cuts."
-version: 1.5.0
+version: 1.5.1
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -110,6 +110,7 @@ Flow: socratic closes → plan-iteration re-opens only when plan can't proceed w
 - **Do not re-report settled findings.** Check the prior discussion first; repeating a resolved point wastes the reader's attention and reads as not having read.
 - **Never anchor guidance or review criteria to volatile locations.** File-and-line references rot within days; state the rule in terms of the mechanism so it survives the next refactor.
 - **Never weaken validation to make something pass.** Deleting an assertion, loosening a bound, or re-scoping a requirement so the current code satisfies it is a regression dressed as progress. If the test and the fix disagree, the caller is the truth.
+- **Executions are evidence, not review units.** A routine run with a green gate (test, lint, build) needs no verdict of its own; the verdict covers the plan or change and cites the run. Review rounds spent approving executions waste the loop.
 - **Review-only means review.** When asked to review, audit or evaluate, report findings and recommendations; do not apply fixes unless they are asked for.
 - **For high-stakes or wide audits, thoroughness beats turnaround.** Do not truncate an investigation or rush a conclusion at the scale where being wrong is expensive.
 
