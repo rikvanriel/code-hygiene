@@ -1,7 +1,7 @@
 ---
 name: self-review-gate
 description: "Use before final output on non-trivial work, or before irreversible or externally visible steps. Checks errors, better ways, missing pieces."
-version: 1.3.0
+version: 1.3.1
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -54,6 +54,8 @@ For code: critique given approach — don't redesign goal. An alternative solvin
 ### (c) Is something missing?
 
 Question (c) per feedback — most common plan/code failures are absence.
+
+- **On-plan:** if a plan exists, does this change advance the plan's stated goal, in the planned order? A correct change that does neither is a finding — name the plan step it serves or fails to serve. If it serves none, say which: the plan premise died (route back to plan iteration) or the implementation deviated (fix the change). No plan: judge against the goal in the brief, in one line.
 
 For code:
 - Rollback, cleanup, ownership transfer, error-path deref before acquire, lock pairing, fallback when feature flag off?

@@ -1,7 +1,7 @@
 ---
 name: plan-iteration-gate
 description: "Use when refining a draft plan, stuck iterating, or deciding whether to escalate to a human. Converges via 5Q loop."
-version: 1.4.0
+version: 1.4.1
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -163,6 +163,8 @@ Brief every prior round: each verdict, what was fixed, current rev. A reviewer t
 Brief carries: plan path + rev, prior verdicts (one line each on what changed), instruction to look for what prior rounds missed, same return contract (severity + file:line + concrete fix, FOUND vs INFERRED, APPROVE / APPROVE-WITH-CHANGES / REJECT). Parent verifies each round's load-bearing claims live before applying — a reviewer's probe output is a self-report until re-run.
 
 **Brief shape puts location first:** repo path (read-only; no writes), plan path + rev, key files, the exact question, the verdict format. A reviewer that must hunt for the tree burns its run locating the plan instead of reviewing it. The same brief shape serves direct rounds below.
+
+**Per-commit verdicts carry an on-plan line:** ON-PLAN, or OFF-PLAN naming the goal or step it fails to serve and whether the premise died (re-plan first) or the implementation deviated (fix the commit). The reviewer flags drift; choosing re-plan versus proceed stays with the plan owner.
 
 **Scope re-review after a rewrite uses range-diff, not re-reading:** `git range-diff <base>..<old> <base>..<new>` — commits marked `=` keep their verdicts and are skipped; `!` commits get re-review; added and dropped commits are listed explicitly, never silently absorbed. A claimed message-only amend is proven by an empty old-tip vs new-tip tree diff (or identical per-commit patches modulo offsets) — exhibit the empty diff, do not assert it.
 
