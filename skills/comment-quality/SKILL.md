@@ -1,7 +1,7 @@
 ---
 name: comment-quality
 description: "Use when writing or reviewing comments and docstrings — new, stale, or lacking WHY."
-version: 1.1.0
+version: 1.1.1
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -114,5 +114,5 @@ git diff HEAD 2>/dev/null | grep -E "^\+\s*(//|#|/\*|\*)" | grep -i "example\.in
 
 - `code-structure` owns helper extraction — this skill owns what comment moves with it.
 - `upstream-hygiene` owns banned classes — this skill references it for examples.
-- `generic-principles` Positive framing — where tagline rule encoded.
+- `references/generic-principles.md` Positive framing — where the tagline rule is encoded.
 - `project-discovery` — sample the changesets of the files you touch for the project's comment style, terminology, and length.

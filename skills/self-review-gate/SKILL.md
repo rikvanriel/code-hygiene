@@ -1,7 +1,7 @@
 ---
 name: self-review-gate
 description: "Use before final output on non-trivial work, or before irreversible or externally visible steps. Checks wrong, better ways, missing, positive framing, and cuts."
-version: 1.4.0
+version: 1.4.1
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -157,4 +157,4 @@ Flow: socratic closes → plan-iteration re-opens only when plan can't proceed w
 - project-discovery (Step 0) for upstream rules that bound plan.
 - llm-tells as post-pass after Gate 1 — includes positive framing "defines by negation" check.
 - plan-iteration-gate standalone when you want loop definition without Gate1 — keep (b) wording in sync: "materially better way".
-- generic-principles "Positive framing" section — where rule is encoded.
+- `references/generic-principles.md`, "Positive framing" section — where the rule is encoded.
