@@ -1,7 +1,7 @@
 ---
 name: self-review-gate
 description: "Use before final output on non-trivial work, or before irreversible or externally visible steps. Checks errors, better ways, missing pieces."
-version: 1.2.0
+version: 1.3.0
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -13,7 +13,17 @@ metadata:
 
 # Self-Review Gate — Two Gates
 
-Use on every non-trivial task. No extra tool call — run in your own reasoning before final output / commit.
+Use on every non-trivial task, before final output, commit, or PR. Run it in a clean context when one is reachable (next section); otherwise in your own reasoning.
+
+## Run the review in a clean context when you can
+
+A reviewer who shares your reasoning shares your blind spots: re-deriving a claim the same way approves the same wrong number (Gate 1a). So, in order of preference:
+
+1. **A different model** — one or two reviewers, when reachable. Give each only the artifact under review, the exact question, and this checklist — not your reasoning, your plan, or what you expect it to find.
+2. **A sub-agent or separate session** on the same model, with the same brief shape: artifact + exact question + checklist, nothing else.
+3. **Your own reasoning**, as in the gates below, when no clean-context reviewer is reachable.
+
+Clean-context reviewers get the artifact as produced — the diff, the draft text, the measured output — never your summary of it. A verdict is pinned to the exact artifact reviewed: if the artifact changes, redo the review or name the changed part and re-review that. Disagreement between reviewers is a finding to resolve with evidence, not a vote to average. (Plan-scale reviews: `plan-iteration-gate`, Parallel reviewers.)
 
 ## Gate 1 — Self-Review (before final output, commit, PR)
 
