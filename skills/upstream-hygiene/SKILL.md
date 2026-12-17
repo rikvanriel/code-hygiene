@@ -1,7 +1,7 @@
 ---
 name: upstream-hygiene
 description: "Use before commit, amend, push, or PR, or when cleaning a tainted message. Keeps private context out of public history."
-version: 2.1.0
+version: 2.1.1
 author: Rik van Riel, code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -15,7 +15,7 @@ metadata:
 
 ## When to Use
 
-- Before `git commit`, `git commit --amend`, `gh pr create`, or pushing a PR/series that ships upstream.
+- Before `git commit`, `git commit --amend`, opening a PR, or pushing a PR/series that ships upstream.
 - Writing ANY commit message, PR description, or code comment destined for an OSS repo you don't exclusively own.
 - Cleaning up changelogs/comments that leaked private context.
 

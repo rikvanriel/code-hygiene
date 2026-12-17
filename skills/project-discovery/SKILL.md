@@ -1,7 +1,7 @@
 ---
 name: project-discovery
 description: "Use before editing anything in a repo or asking how a project wants contributions. Finds upstream's own rules."
-version: 1.0.0
+version: 1.0.1
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -84,7 +84,7 @@ Worked example: `docs/references/changeset-idiom-example.md`.
 
 ## Write down
 
-Create `.hermes/plans/<date>_<slug>/discovery.md` or `docs/discovery/<project>.md` with:
+Create it under the repo's existing plans location (or `docs/discovery/<project>.md` if it has none) with:
 
 - Which file found (path)
 - 5-10 bullet summary of must-obey rules

@@ -1,7 +1,7 @@
 ---
 name: pre-commit-check
 description: "Use before commit or push, or when asking if work is ready. Runs hygiene, changelog, and never-invent gates."
-version: 1.0.0
+version: 1.0.1
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -17,7 +17,7 @@ Capability: prevent push until locally verifiable hygiene gates pass. No auto-fi
 
 ## Trigger
 
-Before git commit, commit --amend, gh pr create, or any push of series that ships.
+Before git commit, commit --amend, opening a PR, or any push of series that ships.
 
 ## Gate checklist (all must PASS, no skip without reason)
 
