@@ -1,7 +1,7 @@
 ---
 name: reviewable-code
 description: "Use when producing code, commits, plans, or reviews for humans. One install, all hygiene rules as references."
-version: 1.2.2
+version: 1.2.3
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -56,8 +56,30 @@ The index below is generated from the source skills by `scripts/build-master.py`
 
 | Load this reference | Why now |
 |---|---|
-| `references/plan-iteration-gate/intro.md`<br>`references/plan-iteration-gate/trigger.md`<br>`references/plan-iteration-gate/loop-5-questions-per-iteration.md`<br>`references/plan-iteration-gate/a-what-s-wrong-with-this-plan.md`<br>`references/plan-iteration-gate/gate-audit-before-any-plan-ships.md`<br>`references/plan-iteration-gate/b-is-there-a-materially-better-way.md`<br>`references/plan-iteration-gate/split-the-work-into-small-separately-testable-changes.md`<br>`references/plan-iteration-gate/c-is-something-missing-from-this-plan.md`<br>`references/plan-iteration-gate/d-are-prerequisites-and-boundaries-explicit.md`<br>`references/plan-iteration-gate/e-simple-words-unambiguous.md`<br>`references/plan-iteration-gate/minimal-core-extraction.md`<br>`references/plan-iteration-gate/quantitative-performance-plans-throughput-quantization-k.md`<br>`references/plan-iteration-gate/converged-criteria.md`<br>`references/plan-iteration-gate/plan-format.md`<br>`references/plan-iteration-gate/boundary-vs-socratic-spec.md`<br>`references/plan-iteration-gate/related.md` | drafting or refining a plan until writer and reviewer agree (core loop sections) |
-| `references/plan-iteration-gate/successive-reviewers.md`<br>`references/plan-iteration-gate/direct-reviewer-rounds-resume-not-redispatch.md`<br>`references/plan-iteration-gate/single-lineage-discipline.md`<br>`references/plan-iteration-gate/kanban-plan-gated-review-chain.md`<br>`references/plan-iteration-gate/self-sustaining-iteration-chain-parent-drives-outer-loop.md`<br>`references/plan-iteration-gate/parallel-reviewers-blind-first-reconcile-after.md`<br>`references/plan-iteration-gate/live-amendments-to-a-running-plan.md`<br>`references/plan-iteration-gate/human-escalation-when-to-ask.md` | sending the plan to reviewers and driving the rounds (dispatch sections): briefs, resume rounds, lineage, escalation |
+| `references/plan-iteration-gate/intro.md` | drafting or refining a plan until writer and reviewer agree (core loop sections) |
+| `references/plan-iteration-gate/trigger.md` | drafting or refining a plan until writer and reviewer agree (core loop sections) |
+| `references/plan-iteration-gate/loop-5-questions-per-iteration.md` | drafting or refining a plan until writer and reviewer agree (core loop sections) |
+| `references/plan-iteration-gate/a-what-s-wrong-with-this-plan.md` | drafting or refining a plan until writer and reviewer agree (core loop sections) |
+| `references/plan-iteration-gate/gate-audit-before-any-plan-ships.md` | drafting or refining a plan until writer and reviewer agree (core loop sections) |
+| `references/plan-iteration-gate/b-is-there-a-materially-better-way.md` | drafting or refining a plan until writer and reviewer agree (core loop sections) |
+| `references/plan-iteration-gate/split-the-work-into-small-separately-testable-changes.md` | drafting or refining a plan until writer and reviewer agree (core loop sections) |
+| `references/plan-iteration-gate/c-is-something-missing-from-this-plan.md` | drafting or refining a plan until writer and reviewer agree (core loop sections) |
+| `references/plan-iteration-gate/d-are-prerequisites-and-boundaries-explicit.md` | drafting or refining a plan until writer and reviewer agree (core loop sections) |
+| `references/plan-iteration-gate/e-simple-words-unambiguous.md` | drafting or refining a plan until writer and reviewer agree (core loop sections) |
+| `references/plan-iteration-gate/minimal-core-extraction.md` | drafting or refining a plan until writer and reviewer agree (core loop sections) |
+| `references/plan-iteration-gate/quantitative-performance-plans-throughput-quantization-k.md` | drafting or refining a plan until writer and reviewer agree (core loop sections) |
+| `references/plan-iteration-gate/converged-criteria.md` | drafting or refining a plan until writer and reviewer agree (core loop sections) |
+| `references/plan-iteration-gate/plan-format.md` | drafting or refining a plan until writer and reviewer agree (core loop sections) |
+| `references/plan-iteration-gate/boundary-vs-socratic-spec.md` | drafting or refining a plan until writer and reviewer agree (core loop sections) |
+| `references/plan-iteration-gate/related.md` | drafting or refining a plan until writer and reviewer agree (core loop sections) |
+| `references/plan-iteration-gate/successive-reviewers.md` | sending the plan to reviewers and driving the rounds (dispatch sections): briefs, resume rounds, lineage, escalation |
+| `references/plan-iteration-gate/direct-reviewer-rounds-resume-not-redispatch.md` | sending the plan to reviewers and driving the rounds (dispatch sections): briefs, resume rounds, lineage, escalation |
+| `references/plan-iteration-gate/single-lineage-discipline.md` | sending the plan to reviewers and driving the rounds (dispatch sections): briefs, resume rounds, lineage, escalation |
+| `references/plan-iteration-gate/kanban-plan-gated-review-chain.md` | sending the plan to reviewers and driving the rounds (dispatch sections): briefs, resume rounds, lineage, escalation |
+| `references/plan-iteration-gate/self-sustaining-iteration-chain-parent-drives-outer-loop.md` | sending the plan to reviewers and driving the rounds (dispatch sections): briefs, resume rounds, lineage, escalation |
+| `references/plan-iteration-gate/parallel-reviewers-blind-first-reconcile-after.md` | sending the plan to reviewers and driving the rounds (dispatch sections): briefs, resume rounds, lineage, escalation |
+| `references/plan-iteration-gate/live-amendments-to-a-running-plan.md` | sending the plan to reviewers and driving the rounds (dispatch sections): briefs, resume rounds, lineage, escalation |
+| `references/plan-iteration-gate/human-escalation-when-to-ask.md` | sending the plan to reviewers and driving the rounds (dispatch sections): briefs, resume rounds, lineage, escalation |
 | `references/change-splitting.md` | drafting the plan as small separately-testable steps, agreed with reviewers before implementing |
 | `references/evidence-discipline.md` | gate numbers and premises measured, not asserted |
 | `references/factual-integrity.md` | every plan claim about existing code verified against the tree |
@@ -96,7 +118,8 @@ The index below is generated from the source skills by `scripts/build-master.py`
 |---|---|
 | `references/self-review-gate.md` | commit locally first, then judge the whole commit — message and diff together — pinned to its hash |
 | `references/change-splitting.md` | judging whether the commit is the one agreed step: one mechanism, bisectable |
-| `references/plan-iteration-gate/c-is-something-missing-from-this-plan.md`<br>`references/plan-iteration-gate/d-are-prerequisites-and-boundaries-explicit.md` | the on-plan check: (c) missing/on-plan and (d) boundaries against the plan of record |
+| `references/plan-iteration-gate/c-is-something-missing-from-this-plan.md` | the on-plan check: (c) missing/on-plan and (d) boundaries against the plan of record |
+| `references/plan-iteration-gate/d-are-prerequisites-and-boundaries-explicit.md` | the on-plan check: (c) missing/on-plan and (d) boundaries against the plan of record |
 | `references/factual-integrity.md` | verifying the commit's claims — numbers, hashes, quotes — against the tree |
 | `references/upstream-hygiene.md` | judging external-readiness: no private paths, hostnames, or internal names in message, comments, or diff |
 | `references/llm-tells.md` | final pass over the commit message text before the verdict |

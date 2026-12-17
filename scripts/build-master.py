@@ -251,10 +251,10 @@ def index_section(names):
         for entry in entries:
             skill, when, sections = entry_parts(entry)
             if sections:
-                paths = "<br>".join(f"`references/{skill}/{s}.md`" for s in sections)
+                for s in sections:
+                    lines.append(f"| `references/{skill}/{s}.md` | {when} |")
             else:
-                paths = f"`references/{skill}.md`"
-            lines.append(f"| {paths} | {when} |")
+                lines.append(f"| `references/{skill}.md` | {when} |")
         lines.append("")
     return "\n".join(lines) + "\n"
 
