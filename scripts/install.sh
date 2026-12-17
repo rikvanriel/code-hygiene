@@ -8,7 +8,7 @@
 #   ./scripts/install.sh --agent AGENTS.md --install all  (single generic file target)
 #   ./scripts/install.sh --check            (report missing/drifted installs vs repo HEAD)
 #   ./scripts/install.sh --check --diff     (also show unified diffs)
-#   ./scripts/install.sh --update           (apply clean updates; customized installs reported, not touched)
+#   ./scripts/install.sh --update           (update already installed skills; edited skills reported, not touched)
 #
 # Update model: SKILL.md copies are matched against the repo's own git
 # history, so no state file is needed. Reference files are materialized from
@@ -218,8 +218,12 @@ update_installs() {         # $1 = agent
       case "$st" in
         current) echo " - $skill @ $target: current" ;;
         missing)
-          materialize_skill "$skill" "$dir"
-          echo " - $skill @ $target: installed (was missing)"; rc=1 ;;
+          if [ -f "$dir/SKILL.md" ]; then
+            materialize_skill "$skill" "$dir"
+            echo " - $skill @ $target: updated to HEAD (incomplete install repaired)"; rc=1
+          else
+            echo " - $skill @ $target: not installed — skipped (--install to add)"
+          fi ;;
         update-available:*|drifted)
           materialize_skill "$skill" "$dir"
           echo " - $skill @ $target: updated to HEAD"; rc=1 ;;
