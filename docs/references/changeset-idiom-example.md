@@ -59,12 +59,12 @@ MIT.
 
 ## Install / wiring
 
-Via `skills/references.manifest` (attached to the three skills above):
+Via `skills/references.manifest` (columns are tab-separated there; spaces shown):
 
 ```bash
-project-discovery	references/changeset-idiom-example.md	docs/references/changeset-idiom-example.md
-comment-quality	references/changeset-idiom-example.md	docs/references/changeset-idiom-example.md
-changelog-quality	references/changeset-idiom-example.md	docs/references/changeset-idiom-example.md
+project-discovery    references/changeset-idiom-example.md    docs/references/changeset-idiom-example.md
+comment-quality    references/changeset-idiom-example.md    docs/references/changeset-idiom-example.md
+changelog-quality    references/changeset-idiom-example.md    docs/references/changeset-idiom-example.md
 ```
 
 ## When not to use
