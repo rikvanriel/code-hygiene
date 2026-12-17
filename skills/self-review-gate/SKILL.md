@@ -1,7 +1,7 @@
 ---
 name: self-review-gate
 description: "Use before final output on non-trivial work, or before irreversible or externally visible steps. Checks wrong, better ways, missing, positive framing, and cuts."
-version: 1.4.1
+version: 1.5.0
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -85,47 +85,9 @@ For every sentence in output/commit/comment and in skill or doc text: would cutt
 
 ## Gate 2 — Plan Iteration (for complex tasks: ≥3 steps, ambiguous, irreversible, externally visible, high-stakes, or >2 iterations expected)
 
-Do not stop at one review. Loop until converged:
-
-1. (a) What's wrong with this plan? (tight loops, unbounded state, stale handles, injected input, blind suppression, missing fallback, per-item cost, ambiguous ownership)
-2. (b) Is there a materially better way? (simpler arch, cheaper/stronger tradeoff, parallelizable, existing generic mechanism, different representation, DRY — wording MUST be "better way", not "better split" per fix)
-3. (c) Is something missing from this plan? (rollback/cleanup, ownership transfer, non-interference verification, boundary/capacity checks, empty/concurrent/re-entry cases, observability per step, failure notification, who owns decision when ambiguous, what unblocks downstream)
-4. (d) Are prerequisites and boundaries explicit? Positive framing included: Goal says what it IS and provides (capability, checkable outcome) not list of excluded origins; non-goals link to provenance.
-5. (e) Simple words, unambiguous? (plain words first, jargon defined at first use, one term one meaning, actor + action + object, numbers with unit and comparison target; restatement test — a fresh reader restates each load-bearing claim, any restatement needing a guess is a finding. Full rule: plan-iteration-gate (e).)
-
-Plan passes if (a)..(e) all PASS. Patch plan. Re-ask (a)..(e) on patched plan.
+Do not stop at one review. Run the loop in `plan-iteration-gate` — do not restate it here, the copies drift: 5 questions, (a) what's wrong, (b) materially better way (enumerate 6–24 scored families first), (c) missing / on-plan, (d) prerequisites and boundaries, (e) simple words. Plan passes when (a)..(e) all PASS: patch the plan, re-ask on the patched text. Converged = one full iteration with no new finding across (a)..(e). Watch trend, not count: findings shrinking each round means converging; recurring at the same scale means wrong altitude — escalate, rescope, or restart. Ask a human only on that skill's escalation triggers (it owns the socratic-spec boundary too).
 
 Observable signals: log/metric/probe per long-running step so correctness (right thing/right params/right place) and non-interference (existing workload still correct) both checkable.
-
-**Converged = one full iteration with no new finding across (a)..(e).** Iterating on plan is cheap; iterating on implementation wastes cycles.
-
-Watch trend, not count. Findings shrinking each round → converging regardless of iteration count. Findings recurring at same scale or structural → wrong altitude, escalate/rescope/restart instead of grinding.
-
-### Human escalation — when to ask human inside plan iteration
-
-Plan iteration includes socratic-spec-style human asking, but only on defined triggers — keeping roles disjoint:
-
-- socratic-spec (separate skill): divergent, *before* plan, closes open Qs. One Q per turn, align on goal/constraints/non-goals/verification.
-- plan-iteration-gate (this Gate 2): convergent, *from approved spec*, observable signal per step. Role: better way + missing + boundaries.
-
-**Ask human inside plan iteration only when:**
-
-1. Spec ambiguity not resolvable from written spec + discovery and blocks step ordering.
-2. Competing constraint tradeoff needs relaxation — e.g. "stay minimal obvious fix" vs "extract helpers now or later" vs "perf target requires bigger change".
-3. Irreversible / externally visible / high-stakes step would execute next and plan still has >1 viable path.
-4. No convergence after 2 iterations with same finding at same scale → need scope change signal from human.
-5. Implicit from (c)/(d): missing boundary that only human can settle — e.g. "rollback downtime acceptable?" → convert to (1) or (2) with options.
-
-**How to ask:**
-
-- 1 sentence context why blocked.
-- 2-4 concrete options with tradeoff (correctness/simplicity/cost).
-- Your recommendation + what will happen.
-- What is blocked until answer.
-
-Also ask when checklist reveals missing boundary that only human can settle: frame as option tradeoff, not open-ended "what should we do?".
-
-Never ask as filler — if you can decide with discovery within 2 cmd searches, decide and note.
 
 ## How plan iteration human asking overlaps with socratic-spec
 

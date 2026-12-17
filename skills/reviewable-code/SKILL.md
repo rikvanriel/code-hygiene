@@ -1,7 +1,7 @@
 ---
 name: reviewable-code
 description: "Use when producing code, commits, plans, or reviews for humans. One install, all hygiene rules as references."
-version: 1.1.3
+version: 1.2.3
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -32,11 +32,11 @@ If your agent loads individual skills by name reliably, prefer those skills dire
 
 ## Loading references by phase
 
-The index below is generated from the source skills by `scripts/build-master.py` — one file per skill under `references/`, grouped by project phase. Rules:
+The index below is generated from the source skills by `scripts/build-master.py` — one file per skill under `references/` (per section file for oversized skills), grouped by project phase. Rules:
 
-1. Before starting a phase, load that phase's set in the order listed. Entering a later phase mid-task (plan done, now implementing; code done, now reviewing) loads its set at that moment — do not wait for a new task. Looping back after review — findings sending you to plan or implement again — counts as entering that phase: load its set then, if not already loaded.
+1. Before starting a phase, load that phase's set in the order listed. Entering a later phase mid-task (plan done, now implementing; code done, now reviewing) loads its set at that moment — do not wait for a new task. Looping back after review — findings sending you to plan or implement again — counts as entering that phase: load its set then, if not already loaded. You owe only the phases you actually pass through, in the role you are in: a reviewer entering at Commit locally + review loads that set (plus the named Plan sections for the on-plan check), not Discover through Write; a skill editor entering at Edit a skill loads that set alone. An earlier phase's set is owed only when you touch its work or must judge its artifact — never backfill phases you do not enter.
 2. Loading is cumulative across phases: once loaded, a reference stays loaded for the rest of the task. Nothing unloads mid-task.
-3. Self-check before you act: name your current phase and the references you loaded for it. A phase started without its set means stop and load it now.
+3. Self-check before you act: name the phase(s) you are currently in, your role in them, and the references you loaded for that work. About to do a phase's work without its set? Stop and load it first. Phases you never enter are not owed.
 4. Cite rules by ID (GC-NN and friends) in your output when a finding or a fix depends on one — the IDs are stable across the bundle and the individual skills.
 
 ## Index — load on demand
@@ -56,7 +56,30 @@ The index below is generated from the source skills by `scripts/build-master.py`
 
 | Load this reference | Why now |
 |---|---|
-| `references/plan-iteration-gate.md` | drafting or refining a plan until writer and reviewer agree |
+| `references/plan-iteration-gate/intro.md` | drafting or refining a plan until writer and reviewer agree (core loop sections) |
+| `references/plan-iteration-gate/trigger.md` | drafting or refining a plan until writer and reviewer agree (core loop sections) |
+| `references/plan-iteration-gate/loop-5-questions-per-iteration.md` | drafting or refining a plan until writer and reviewer agree (core loop sections) |
+| `references/plan-iteration-gate/a-what-s-wrong-with-this-plan.md` | drafting or refining a plan until writer and reviewer agree (core loop sections) |
+| `references/plan-iteration-gate/gate-audit-before-any-plan-ships.md` | drafting or refining a plan until writer and reviewer agree (core loop sections) |
+| `references/plan-iteration-gate/b-is-there-a-materially-better-way.md` | drafting or refining a plan until writer and reviewer agree (core loop sections) |
+| `references/plan-iteration-gate/split-the-work-into-small-separately-testable-changes.md` | drafting or refining a plan until writer and reviewer agree (core loop sections) |
+| `references/plan-iteration-gate/c-is-something-missing-from-this-plan.md` | drafting or refining a plan until writer and reviewer agree (core loop sections) |
+| `references/plan-iteration-gate/d-are-prerequisites-and-boundaries-explicit.md` | drafting or refining a plan until writer and reviewer agree (core loop sections) |
+| `references/plan-iteration-gate/e-simple-words-unambiguous.md` | drafting or refining a plan until writer and reviewer agree (core loop sections) |
+| `references/plan-iteration-gate/minimal-core-extraction.md` | drafting or refining a plan until writer and reviewer agree (core loop sections) |
+| `references/plan-iteration-gate/quantitative-performance-plans-throughput-quantization-k.md` | drafting or refining a plan until writer and reviewer agree (core loop sections) |
+| `references/plan-iteration-gate/converged-criteria.md` | drafting or refining a plan until writer and reviewer agree (core loop sections) |
+| `references/plan-iteration-gate/plan-format.md` | drafting or refining a plan until writer and reviewer agree (core loop sections) |
+| `references/plan-iteration-gate/boundary-vs-socratic-spec.md` | drafting or refining a plan until writer and reviewer agree (core loop sections) |
+| `references/plan-iteration-gate/related.md` | drafting or refining a plan until writer and reviewer agree (core loop sections) |
+| `references/plan-iteration-gate/successive-reviewers.md` | sending the plan to reviewers and driving the rounds (dispatch sections): briefs, resume rounds, lineage, escalation |
+| `references/plan-iteration-gate/direct-reviewer-rounds-resume-not-redispatch.md` | sending the plan to reviewers and driving the rounds (dispatch sections): briefs, resume rounds, lineage, escalation |
+| `references/plan-iteration-gate/single-lineage-discipline.md` | sending the plan to reviewers and driving the rounds (dispatch sections): briefs, resume rounds, lineage, escalation |
+| `references/plan-iteration-gate/kanban-plan-gated-review-chain.md` | sending the plan to reviewers and driving the rounds (dispatch sections): briefs, resume rounds, lineage, escalation |
+| `references/plan-iteration-gate/self-sustaining-iteration-chain-parent-drives-outer-loop.md` | sending the plan to reviewers and driving the rounds (dispatch sections): briefs, resume rounds, lineage, escalation |
+| `references/plan-iteration-gate/parallel-reviewers-blind-first-reconcile-after.md` | sending the plan to reviewers and driving the rounds (dispatch sections): briefs, resume rounds, lineage, escalation |
+| `references/plan-iteration-gate/live-amendments-to-a-running-plan.md` | sending the plan to reviewers and driving the rounds (dispatch sections): briefs, resume rounds, lineage, escalation |
+| `references/plan-iteration-gate/human-escalation-when-to-ask.md` | sending the plan to reviewers and driving the rounds (dispatch sections): briefs, resume rounds, lineage, escalation |
 | `references/change-splitting.md` | drafting the plan as small separately-testable steps, agreed with reviewers before implementing |
 | `references/evidence-discipline.md` | gate numbers and premises measured, not asserted |
 | `references/factual-integrity.md` | every plan claim about existing code verified against the tree |
@@ -95,11 +118,15 @@ The index below is generated from the source skills by `scripts/build-master.py`
 |---|---|
 | `references/self-review-gate.md` | commit locally first, then judge the whole commit — message and diff together — pinned to its hash |
 | `references/change-splitting.md` | judging whether the commit is the one agreed step: one mechanism, bisectable |
+| `references/plan-iteration-gate/c-is-something-missing-from-this-plan.md` | the on-plan check: (c) missing/on-plan and (d) boundaries against the plan of record |
+| `references/plan-iteration-gate/d-are-prerequisites-and-boundaries-explicit.md` | the on-plan check: (c) missing/on-plan and (d) boundaries against the plan of record |
 | `references/factual-integrity.md` | verifying the commit's claims — numbers, hashes, quotes — against the tree |
+| `references/upstream-hygiene.md` | judging external-readiness: no private paths, hostnames, or internal names in message, comments, or diff |
 | `references/llm-tells.md` | final pass over the commit message text before the verdict |
 | `references/code-structure.md` | judging whether the shape under review is the right shape |
 | `references/changelog-quality.md` | reviewing the committed message (hash-pinned) |
-| `references/comment-quality.md` | reviewing comments and docstrings in the change |
+| `references/comment-quality.md` | reviewing comments in the change under review |
+| `references/language-style-sampling.md` | judging whether comments and the commit message match the repo's sampled style |
 
 ### Phase: Hand off
 
