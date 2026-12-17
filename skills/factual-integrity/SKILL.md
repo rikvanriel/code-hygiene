@@ -1,7 +1,7 @@
 ---
 name: factual-integrity
 description: "Use when writing or verifying claims — numbers, hashes, quotes, perf results. Sources or TODOs it."
-version: 1.0.0
+version: 1.0.1
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -33,7 +33,7 @@ Changelog scope must match `git diff --stat` — no claims about files untouched
 
 ### GC-04 — Cover letter / PR description claims checked against each patch's own current changelog/diff, not earlier draft or pre-split version
 
-After splitting/moving hunks, re-derive every number from its owning patch's current diff. Cover letters go stale first.
+After splitting/moving hunks, re-derive every number from its owning patch's current diff. Cover letters go stale first. On resubmission, re-derive the whole message against the tip being sent — test plan included: a test plan describing a superseded revision is an invented claim, and every test-plan sentence must describe a command and result from the current tip's evidence.
 
 ### GC-05 — Forward-port = re-assert all claims
 
