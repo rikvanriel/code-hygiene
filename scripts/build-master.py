@@ -135,11 +135,6 @@ def index_section(names):
         for skill, when in entries:
             lines.append(f"| `references/{skill}.md` | {when} |")
         lines.append("")
-    lines += ["### Appendix: every reference by phase", ""]
-    for name in names:
-        phases = ", ".join(p for p, entries in PHASES
-                           if name in {s for s, _ in entries})
-        lines.append(f"- `references/{name}.md` — {phases}")
     return "\n".join(lines) + "\n"
 
 

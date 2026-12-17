@@ -1,7 +1,7 @@
 ---
 name: reviewable-code
 description: "Use when producing code, commits, plans, or reviews for humans. One install, all hygiene rules as references."
-version: 1.1.0
+version: 1.1.1
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -110,26 +110,6 @@ The index below is generated from the source skills by `scripts/build-master.py`
 |---|---|
 | `references/skill-authoring.md` | writing, editing, or reviewing a skill file |
 
-### Appendix: every reference by phase
-
-- `references/artifact-handoff.md` — Hand off
-- `references/change-splitting.md` — Implement
-- `references/changelog-quality.md` — Write comments / draft commit message, Commit locally + review
-- `references/code-structure.md` — Implement, Commit locally + review
-- `references/comment-quality.md` — Write comments / draft commit message, Commit locally + review
-- `references/evidence-discipline.md` — Implement, Measure / validate
-- `references/factual-integrity.md` — Plan, Write comments / draft commit message, Measure / validate
-- `references/language-style-sampling.md` — Discover / spec, Write comments / draft commit message
-- `references/llm-tells.md` — Commit locally + review, Hand off
-- `references/plan-iteration-gate.md` — Plan
-- `references/pre-commit-check.md` — Hand off
-- `references/project-discovery.md` — Discover / spec
-- `references/repo-hygiene.md` — Implement
-- `references/self-review-gate.md` — Commit locally + review
-- `references/skill-authoring.md` — Edit a skill
-- `references/socratic-spec.md` — Discover / spec
-- `references/systematic-debugging.md` — Implement
-- `references/upstream-hygiene.md` — Write comments / draft commit message, Hand off
 
 <!-- END GENERATED INDEX -->
 
