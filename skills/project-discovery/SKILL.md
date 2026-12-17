@@ -80,7 +80,7 @@ of both comments and the commit message.
   summary, may have been superseded since; the current source is the only
   authority, and stale rules are followed confidently.
 
-Worked example: `docs/references/changeset-idiom-example.md`.
+Worked example: `references/changeset-idiom-example.md`.
 
 ## Write down
 

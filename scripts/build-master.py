@@ -282,6 +282,18 @@ def manifest_with_rows(names, splits):
         else:
             rels.append(f"references/{n}.md")
     rows += [f"reviewable-code\t{r}\tskills/reviewable-code/{r}" for r in rels]
+    # Docs the bundle cites by installed path; individuals carry these
+    # through their own manifest rows, the bundle needs its own copies.
+    for rel, src in [
+        ("references/conventional-commits.md",
+         "docs/references/conventional-commits.md"),
+        ("references/generic-principles.md", "docs/generic-principles.md"),
+        ("references/kernel-style-as-example.md",
+         "docs/references/kernel-style-as-example.md"),
+        ("references/changeset-idiom-example.md",
+         "docs/references/changeset-idiom-example.md"),
+    ]:
+        rows.append(f"reviewable-code\t{rel}\t{src}")
     return "\n".join(rows) + "\n"
 
 

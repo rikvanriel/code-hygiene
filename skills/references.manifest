@@ -51,3 +51,7 @@ reviewable-code	references/skill-authoring.md	skills/reviewable-code/references/
 reviewable-code	references/socratic-spec.md	skills/reviewable-code/references/socratic-spec.md
 reviewable-code	references/systematic-debugging.md	skills/reviewable-code/references/systematic-debugging.md
 reviewable-code	references/upstream-hygiene.md	skills/reviewable-code/references/upstream-hygiene.md
+reviewable-code	references/conventional-commits.md	docs/references/conventional-commits.md
+reviewable-code	references/generic-principles.md	docs/generic-principles.md
+reviewable-code	references/kernel-style-as-example.md	docs/references/kernel-style-as-example.md
+reviewable-code	references/changeset-idiom-example.md	docs/references/changeset-idiom-example.md
