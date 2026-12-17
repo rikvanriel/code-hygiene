@@ -92,6 +92,7 @@ PHASES = [
     ("Commit locally + review", [
         ("self-review-gate", "commit locally first, then judge the whole commit — message and diff together — pinned to its hash"),
         ("change-splitting", "judging whether the commit is the one agreed step: one mechanism, bisectable"),
+        ("plan-iteration-gate", "the on-plan check: (c) missing/on-plan and (d) boundaries against the plan of record", ["c-is-something-missing-from-this-plan", "d-are-prerequisites-and-boundaries-explicit"]),
         ("factual-integrity", "verifying the commit's claims — numbers, hashes, quotes — against the tree"),
         ("llm-tells", "final pass over the commit message text before the verdict"),
         ("code-structure", "judging whether the shape under review is the right shape"),

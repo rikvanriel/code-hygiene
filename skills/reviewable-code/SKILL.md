@@ -96,6 +96,7 @@ The index below is generated from the source skills by `scripts/build-master.py`
 |---|---|
 | `references/self-review-gate.md` | commit locally first, then judge the whole commit — message and diff together — pinned to its hash |
 | `references/change-splitting.md` | judging whether the commit is the one agreed step: one mechanism, bisectable |
+| `references/plan-iteration-gate/c-is-something-missing-from-this-plan.md`<br>`references/plan-iteration-gate/d-are-prerequisites-and-boundaries-explicit.md` | the on-plan check: (c) missing/on-plan and (d) boundaries against the plan of record |
 | `references/factual-integrity.md` | verifying the commit's claims — numbers, hashes, quotes — against the tree |
 | `references/llm-tells.md` | final pass over the commit message text before the verdict |
 | `references/code-structure.md` | judging whether the shape under review is the right shape |
