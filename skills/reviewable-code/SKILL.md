@@ -1,7 +1,7 @@
 ---
 name: reviewable-code
 description: "Use when producing code, commits, plans, or reviews for humans. One install, all hygiene rules as references."
-version: 1.2.0
+version: 1.2.1
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -32,11 +32,11 @@ If your agent loads individual skills by name reliably, prefer those skills dire
 
 ## Loading references by phase
 
-The index below is generated from the source skills by `scripts/build-master.py` — one file per skill under `references/`, grouped by project phase. Rules:
+The index below is generated from the source skills by `scripts/build-master.py` — one file per skill under `references/` (per section file for oversized skills), grouped by project phase. Rules:
 
-1. Before starting a phase, load that phase's set in the order listed. Entering a later phase mid-task (plan done, now implementing; code done, now reviewing) loads its set at that moment — do not wait for a new task. Looping back after review — findings sending you to plan or implement again — counts as entering that phase: load its set then, if not already loaded.
+1. Before starting a phase, load that phase's set in the order listed. Entering a later phase mid-task (plan done, now implementing; code done, now reviewing) loads its set at that moment — do not wait for a new task. Looping back after review — findings sending you to plan or implement again — counts as entering that phase: load its set then, if not already loaded. You owe only the phases you actually pass through, in the role you are in: a reviewer entering at Commit locally + review loads that set (plus the named Plan sections for the on-plan check), not Discover through Write; a skill editor entering at Edit a skill loads that set alone. An earlier phase's set is owed only when you touch its work or must judge its artifact — never backfill phases you do not enter.
 2. Loading is cumulative across phases: once loaded, a reference stays loaded for the rest of the task. Nothing unloads mid-task.
-3. Self-check before you act: name your current phase and the references you loaded for it. A phase started without its set means stop and load it now.
+3. Self-check before you act: name the phase(s) you are currently in, your role in them, and the references you loaded for that work. About to do a phase's work without its set? Stop and load it first. Phases you never enter are not owed.
 4. Cite rules by ID (GC-NN and friends) in your output when a finding or a fix depends on one — the IDs are stable across the bundle and the individual skills.
 
 ## Index — load on demand
