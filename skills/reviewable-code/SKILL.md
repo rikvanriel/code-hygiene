@@ -7,8 +7,8 @@ license: MIT
 platforms: [linux, macos, windows]
 metadata:
   hermes:
-    tags: [code-review, commit, changelog, comments, plan, hygiene, upstream]
-    related_skills: [changelog-quality, comment-quality, factual-integrity, evidence-discipline, upstream-hygiene, plan-iteration-gate, self-review-gate, pre-commit-check]
+    tags: [changelog, comments, upstream, pull-request, amend, benchmark, handoff]
+    related_skills: [artifact-handoff, change-splitting, changelog-quality, code-structure, comment-quality, evidence-discipline, factual-integrity, language-style-sampling, llm-tells, plan-iteration-gate, pre-commit-check, project-discovery, repo-hygiene, self-review-gate, skill-authoring, socratic-spec, systematic-debugging, upstream-hygiene]
 ---
 
 # Reviewable Code — the code-hygiene master skill
@@ -134,4 +134,4 @@ The index below is generated from the source skills by `scripts/build-master.py`
 
 ## Maintaining this bundle
 
-The individual skills under `skills/` are canonical; this bundle is generated. Edit a source skill, then run `scripts/build-master.py` and commit the regenerated `references/`, index, and manifest rows together. `scripts/check-hygiene.sh` fails on a stale bundle.
+The individual skills under `skills/` are canonical; this bundle is generated (pattern: `skill-authoring` GC-63). Edit a source skill, then run `scripts/build-master.py` (in a checkout of this repo) and commit the regenerated `references/`, index, and manifest rows together. `scripts/check-hygiene.sh` fails on a stale bundle.
