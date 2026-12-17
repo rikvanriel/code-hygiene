@@ -23,7 +23,7 @@ Before git commit, commit --amend, opening a PR, or any push of series that ship
 
 3. Changelog subject ≤50 imperative present, problem first present in body, one idea per para, invariant not plumbing, public links only.
    ```bash
-   head -n1 <<< "$(git log -1 --pretty=%B --no-merges)" | wc -c
+   head -n1 <<< "$(git log -1 --pretty=%B --no-merges)" | tr -d '\n' | wc -m  # ≤50 (chars, newline stripped)
    ```
 
 4. Upstream hygiene class check: no private infra hostnames, no local absolute paths under private mount, no internal tooling, no cross-project lore, no personal TODO handles. Examples use example.invalid / example-user placeholder only.
