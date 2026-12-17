@@ -1,7 +1,7 @@
 ---
 name: plan-iteration-gate
 description: "Use when refining a draft plan, stuck iterating, or deciding whether to escalate to a human. Converges via 5Q loop."
-version: 1.5.1
+version: 1.5.2
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -175,6 +175,8 @@ Dispatch to a reviewer in a clean context (pin model + provider explicitly where
 **Verdict words are fixed:** a review verdict is APPROVE, APPROVE-WITH-CHANGES, or CHANGES — in every round, paper or code. GO / NO-GO is reserved for measurement gates (uplift, effect size), never for a review verdict.
 
 Final-round brief sets the convergence bar: APPROVE iff the fold (= the applied fixes) is faithful and nothing remains that changes outcome or risk; APPROVE-WITH-CHANGES only for genuinely new findings. Lead with fold verification — quote each prior required change, confirm it landed as meant; a softened, misread, or dropped fold is itself a finding. Also hunt sibling holes: did the last fix create a new one? Look for a close-out relabelled under the original target name; a gate formula still hardcoding a nominal denominator; a worked example with unstated assumptions; a conditional claim now stated unconditionally. A fix-up that closes one hole and opens a sibling is CHANGES, not near-GO.
+
+**Final round reproduces, not re-reads (code-changing plans):** the reviewer re-runs the headline measurement live and, where a deciding test exists, names one weakening mutation and its red output in the verdict. A headline number that cannot be re-derived, or a deciding test that passes either way, blocks APPROVE. Paper-only plans are exempt — the exemption is stated in the verdict; where reproduction needs resources the reviewer does not have, state that and name what was checked instead.
 
 **Applying review fixes is full-text, not gates-only:** sweep every section — candidate bodies, sequencing, discarded list, gates — for claims the fix superseded. The commonest surviving APPROVE-WITH-CHANGES item is a folded gate contradicted by a body nobody fixed. Grep the new rev: every dropped or demoted name must appear only as rejected. Check scripted edits landed (assert the target text is present; count replacements) — a string replace over wrapped prose can silently do nothing and cost a full round. Any text change after a GO means the GO pins the old text only: close with a diff-only check (name the diff scope; confirm the GO points are unchanged). Don't let the old GO stand for new wording.
 
