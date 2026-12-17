@@ -30,39 +30,105 @@ If your agent loads individual skills by name reliably, prefer those skills dire
 - Run the project's gates before committing, and re-run them after every amend (`pre-commit-check`).
 - Self-review before any non-trivial final output; a reviewer verdict is pinned to the exact hash it reviewed (`self-review-gate`).
 
-## Loading references on demand
+## Loading references by phase
 
-The index below is generated from the source skills by `scripts/build-master.py` — one row per skill, one file per skill under `references/`. Rules:
+The index below is generated from the source skills by `scripts/build-master.py` — one file per skill under `references/`, grouped by project phase. Rules:
 
-1. Before starting a task, find every index row whose "when" matches the task and load those reference files (by path, from this skill's directory) *before* acting. When in doubt between two rows, load both.
-2. Loading is cumulative: once loaded, a reference stays loaded for the rest of the task. Nothing unloads mid-task.
-3. Self-check before you act: name the rows your task matched and the files you loaded. A matched-but-unloaded row means stop and load it now.
+1. Before starting a phase, load that phase's set in the order listed. Entering a later phase mid-task (plan done, now implementing; code done, now reviewing) loads its set at that moment — do not wait for a new task.
+2. Loading is cumulative across phases: once loaded, a reference stays loaded for the rest of the task. Nothing unloads mid-task.
+3. Self-check before you act: name your current phase and the references you loaded for it. A phase started without its set means stop and load it now.
 4. Cite rules by ID (GC-NN and friends) in your output when a finding or a fix depends on one — the IDs are stable across the bundle and the individual skills.
 
 ## Index — load on demand
 
 <!-- BEGIN GENERATED INDEX (scripts/build-master.py; do not edit by hand) -->
 
-| Load this reference | When (load before you start the task) | Source skill |
-|---|---|---|
-| `references/artifact-handoff.md` | handing a deliverable to a person or the next agent | `artifact-handoff` |
-| `references/change-splitting.md` | splitting work into small, separately testable changes or commits | `change-splitting` |
-| `references/changelog-quality.md` | writing a commit message, changelog, PR body, or cover letter | `changelog-quality` |
-| `references/code-structure.md` | a function is too long, nests too deep, or a module needs restructuring | `code-structure` |
-| `references/comment-quality.md` | writing or reviewing code comments and docstrings | `comment-quality` |
-| `references/evidence-discipline.md` | measuring, benchmarking, or validating anything against ground truth | `evidence-discipline` |
-| `references/factual-integrity.md` | writing or verifying any factual claim, number, or hash | `factual-integrity` |
-| `references/language-style-sampling.md` | matching an unfamiliar codebase's local style and idiom | `language-style-sampling` |
-| `references/llm-tells.md` | final pass over outbound text before commit, PR, or send | `llm-tells` |
-| `references/plan-iteration-gate.md` | refining a draft plan until writer and reviewer agree | `plan-iteration-gate` |
-| `references/pre-commit-check.md` | before any commit or push; is the work actually ready | `pre-commit-check` |
-| `references/project-discovery.md` | starting work in an unfamiliar repo or setting up a new project area | `project-discovery` |
-| `references/repo-hygiene.md` | deciding what must not live in a maintained source tree | `repo-hygiene` |
-| `references/self-review-gate.md` | before any non-trivial final response or irreversible step | `self-review-gate` |
-| `references/skill-authoring.md` | writing, editing, or reviewing a skill file | `skill-authoring` |
-| `references/socratic-spec.md` | the goal is ambiguous and needs clarifying questions first | `socratic-spec` |
-| `references/systematic-debugging.md` | root-causing a bug before fixing it | `systematic-debugging` |
-| `references/upstream-hygiene.md` | before commit, amend, push, or PR to an external project | `upstream-hygiene` |
+### Phase: Discover / spec
+
+| Load this reference | Why now |
+|---|---|
+| `references/project-discovery.md` | starting in an unfamiliar repo or area |
+| `references/socratic-spec.md` | the goal is ambiguous; clarify it before planning |
+| `references/language-style-sampling.md` | matching an unfamiliar codebase's local style |
+
+### Phase: Plan
+
+| Load this reference | Why now |
+|---|---|
+| `references/plan-iteration-gate.md` | drafting or refining a plan until writer and reviewer agree |
+| `references/factual-integrity.md` | every plan claim about existing code verified against the tree |
+
+### Phase: Implement
+
+| Load this reference | Why now |
+|---|---|
+| `references/code-structure.md` | the shape is unclear: long or deep functions, unclear ownership |
+| `references/change-splitting.md` | splitting the work into small, separately testable changes |
+| `references/systematic-debugging.md` | fixing a bug: root-cause before fixing |
+| `references/repo-hygiene.md` | deciding where new files and data live in the tree |
+| `references/evidence-discipline.md` | measuring anything while building |
+
+### Phase: Write comments / commit message
+
+| Load this reference | Why now |
+|---|---|
+| `references/comment-quality.md` | writing or changing code comments and docstrings |
+| `references/changelog-quality.md` | writing the commit message, PR body, or cover letter |
+| `references/upstream-hygiene.md` | the change goes to an external project |
+| `references/factual-integrity.md` | numbers, hashes, and claims in the message verified against the tree |
+
+### Phase: Measure / validate
+
+| Load this reference | Why now |
+|---|---|
+| `references/evidence-discipline.md` | benchmarking or validating against ground truth; setup stated with every number |
+| `references/factual-integrity.md` | verifying every reported number, hash, and claim |
+
+### Phase: Review
+
+| Load this reference | Why now |
+|---|---|
+| `references/self-review-gate.md` | before any non-trivial final output, and when reviewing someone else's change |
+| `references/llm-tells.md` | final pass over the text under review before the verdict |
+| `references/code-structure.md` | judging whether the shape under review is the right shape |
+| `references/changelog-quality.md` | reviewing a commit message or PR body |
+| `references/comment-quality.md` | reviewing comments and docstrings in the change |
+
+### Phase: Commit / hand off
+
+| Load this reference | Why now |
+|---|---|
+| `references/pre-commit-check.md` | before any commit or push |
+| `references/upstream-hygiene.md` | final external-eyes pass over message, comments, and diff |
+| `references/llm-tells.md` | final pass over outbound text before sending |
+| `references/artifact-handoff.md` | delivering the result to a person or the next agent |
+
+### Phase: Edit a skill
+
+| Load this reference | Why now |
+|---|---|
+| `references/skill-authoring.md` | writing, editing, or reviewing a skill file |
+
+### Appendix: every reference by phase
+
+- `references/artifact-handoff.md` — Commit / hand off
+- `references/change-splitting.md` — Implement
+- `references/changelog-quality.md` — Write comments / commit message, Review
+- `references/code-structure.md` — Implement, Review
+- `references/comment-quality.md` — Write comments / commit message, Review
+- `references/evidence-discipline.md` — Implement, Measure / validate
+- `references/factual-integrity.md` — Plan, Write comments / commit message, Measure / validate
+- `references/language-style-sampling.md` — Discover / spec
+- `references/llm-tells.md` — Review, Commit / hand off
+- `references/plan-iteration-gate.md` — Plan
+- `references/pre-commit-check.md` — Commit / hand off
+- `references/project-discovery.md` — Discover / spec
+- `references/repo-hygiene.md` — Implement
+- `references/self-review-gate.md` — Review
+- `references/skill-authoring.md` — Edit a skill
+- `references/socratic-spec.md` — Discover / spec
+- `references/systematic-debugging.md` — Implement
+- `references/upstream-hygiene.md` — Write comments / commit message, Commit / hand off
 
 <!-- END GENERATED INDEX -->
 

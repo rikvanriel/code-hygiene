@@ -7,7 +7,8 @@ rule as a reference file under references/, loaded on demand by path.
 
 Sources stay canonical. This script generates, deterministically:
   - skills/reviewable-code/references/<skill>.md   (body of each source skill)
-  - the index table between markers in the master SKILL.md
+  - the index between markers in the master SKILL.md, grouped by project
+    phase (load this set before starting that phase; cumulative)
   - the reviewable-code rows of skills/references.manifest
 
 Usage:
@@ -28,27 +29,54 @@ EXCLUDE = {"reviewable-code", "catalog"}
 BEGIN = "<!-- BEGIN GENERATED INDEX (scripts/build-master.py; do not edit by hand) -->"
 END = "<!-- END GENERATED INDEX -->"
 
-# skill -> when-to-load phrase used in the generated index table.
-TASK_MAP = {
-    "artifact-handoff": "handing a deliverable to a person or the next agent",
-    "change-splitting": "splitting work into small, separately testable changes or commits",
-    "changelog-quality": "writing a commit message, changelog, PR body, or cover letter",
-    "code-structure": "a function is too long, nests too deep, or a module needs restructuring",
-    "comment-quality": "writing or reviewing code comments and docstrings",
-    "evidence-discipline": "measuring, benchmarking, or validating anything against ground truth",
-    "factual-integrity": "writing or verifying any factual claim, number, or hash",
-    "language-style-sampling": "matching an unfamiliar codebase's local style and idiom",
-    "llm-tells": "final pass over outbound text before commit, PR, or send",
-    "plan-iteration-gate": "refining a draft plan until writer and reviewer agree",
-    "pre-commit-check": "before any commit or push; is the work actually ready",
-    "project-discovery": "starting work in an unfamiliar repo or setting up a new project area",
-    "repo-hygiene": "deciding what must not live in a maintained source tree",
-    "self-review-gate": "before any non-trivial final response or irreversible step",
-    "skill-authoring": "writing, editing, or reviewing a skill file",
-    "socratic-spec": "the goal is ambiguous and needs clarifying questions first",
-    "systematic-debugging": "root-causing a bug before fixing it",
-    "upstream-hygiene": "before commit, amend, push, or PR to an external project",
-}
+# Project phase -> ordered (skill, when-to-load-in-this-phase) entries.
+# A skill may appear in several phases with a different reason each time.
+# Load order within a phase is the order listed. Every bundled skill must
+# appear in at least one phase (checked below, fail loudly otherwise).
+PHASES = [
+    ("Discover / spec", [
+        ("project-discovery", "starting in an unfamiliar repo or area"),
+        ("socratic-spec", "the goal is ambiguous; clarify it before planning"),
+        ("language-style-sampling", "matching an unfamiliar codebase's local style"),
+    ]),
+    ("Plan", [
+        ("plan-iteration-gate", "drafting or refining a plan until writer and reviewer agree"),
+        ("factual-integrity", "every plan claim about existing code verified against the tree"),
+    ]),
+    ("Implement", [
+        ("code-structure", "the shape is unclear: long or deep functions, unclear ownership"),
+        ("change-splitting", "splitting the work into small, separately testable changes"),
+        ("systematic-debugging", "fixing a bug: root-cause before fixing"),
+        ("repo-hygiene", "deciding where new files and data live in the tree"),
+        ("evidence-discipline", "measuring anything while building"),
+    ]),
+    ("Write comments / commit message", [
+        ("comment-quality", "writing or changing code comments and docstrings"),
+        ("changelog-quality", "writing the commit message, PR body, or cover letter"),
+        ("upstream-hygiene", "the change goes to an external project"),
+        ("factual-integrity", "numbers, hashes, and claims in the message verified against the tree"),
+    ]),
+    ("Measure / validate", [
+        ("evidence-discipline", "benchmarking or validating against ground truth; setup stated with every number"),
+        ("factual-integrity", "verifying every reported number, hash, and claim"),
+    ]),
+    ("Review", [
+        ("self-review-gate", "before any non-trivial final output, and when reviewing someone else's change"),
+        ("llm-tells", "final pass over the text under review before the verdict"),
+        ("code-structure", "judging whether the shape under review is the right shape"),
+        ("changelog-quality", "reviewing a commit message or PR body"),
+        ("comment-quality", "reviewing comments and docstrings in the change"),
+    ]),
+    ("Commit / hand off", [
+        ("pre-commit-check", "before any commit or push"),
+        ("upstream-hygiene", "final external-eyes pass over message, comments, and diff"),
+        ("llm-tells", "final pass over outbound text before sending"),
+        ("artifact-handoff", "delivering the result to a person or the next agent"),
+    ]),
+    ("Edit a skill", [
+        ("skill-authoring", "writing, editing, or reviewing a skill file"),
+    ]),
+]
 
 
 def parse_frontmatter(text):
@@ -73,6 +101,17 @@ def source_skills():
     return out
 
 
+def validate_phase_map(names):
+    covered = {skill for _, entries in PHASES for skill, _ in entries}
+    errors = []
+    for skill in sorted(covered - set(names)):
+        errors.append(f"phase map names unknown skill: {skill}")
+    for name in names:
+        if name not in covered:
+            errors.append(f"skill in no phase: {name}")
+    return errors
+
+
 def reference_content(name):
     text = (SKILLS / name / "SKILL.md").read_text()
     meta, body = parse_frontmatter(text)
@@ -87,14 +126,19 @@ def reference_content(name):
     return header + body.lstrip("\n")
 
 
-def index_table(names):
-    lines = [
-        "| Load this reference | When (load before you start the task) | Source skill |",
-        "|---|---|---|",
-    ]
+def index_section(names):
+    lines = []
+    for phase, entries in PHASES:
+        lines += [f"### Phase: {phase}", "",
+                  "| Load this reference | Why now |", "|---|---|"]
+        for skill, when in entries:
+            lines.append(f"| `references/{skill}.md` | {when} |")
+        lines.append("")
+    lines += ["### Appendix: every reference by phase", ""]
     for name in names:
-        when = TASK_MAP.get(name, "see the source skill's when-to-use section")
-        lines.append(f"| `references/{name}.md` | {when} | `{name}` |")
+        phases = ", ".join(p for p, entries in PHASES
+                           if name in {s for s, _ in entries})
+        lines.append(f"- `references/{name}.md` — {phases}")
     return "\n".join(lines) + "\n"
 
 
@@ -105,7 +149,7 @@ def master_with_index(names):
         raise SystemExit(f"master SKILL.md lacks index markers:\n{BEGIN}\n{END}")
     pre, rest = text.split(BEGIN, 1)
     _, post = rest.split(END, 1)
-    return pre + BEGIN + "\n\n" + index_table(names) + "\n" + END + post
+    return pre + BEGIN + "\n\n" + index_section(names) + "\n" + END + post
 
 
 def manifest_with_rows(names):
@@ -128,9 +172,10 @@ def planned(names):
 def main():
     check = "--check" in sys.argv[1:]
     names = source_skills()
-    missing = [n for n in names if n not in TASK_MAP]
-    if missing:
-        print(f"build-master: skills missing from TASK_MAP: {', '.join(missing)}", file=sys.stderr)
+    errors = validate_phase_map(names)
+    if errors:
+        for e in errors:
+            print(f"build-master: {e}", file=sys.stderr)
         return 1
     files = planned(names)
     if check:
