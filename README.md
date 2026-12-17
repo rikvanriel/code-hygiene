@@ -17,6 +17,9 @@ Generic, checkable rules live in `skills/`; specific projects and tools are cove
 ```bash
 # list + install (confirmation gate, no auto-install)
 ./scripts/install.sh --list
+./scripts/install.sh --install reviewable-code   # default: the master skill, all rules bundled as references
+
+# agents that load skills by name can instead install the individual skills
 ./scripts/install.sh --install all
 
 # see phases + current token budgets
@@ -40,7 +43,8 @@ their own links with no checkout needed at load time.
 
 ```bash
 ./scripts/install.sh --list                  # what's available
-./scripts/install.sh --install all           # everything, with confirmation gate
+./scripts/install.sh --install reviewable-code  # default: one master skill, every rule bundled under references/
+./scripts/install.sh --install all           # every individual skill, for agents that load by name
 ./scripts/install.sh --install catalog,upstream-hygiene   # a subset
 ./scripts/install.sh --check                 # report missing/drifted installs
 ./scripts/install.sh --check --diff          # also show what changed
