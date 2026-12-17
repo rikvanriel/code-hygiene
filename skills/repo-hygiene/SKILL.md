@@ -1,7 +1,7 @@
 ---
 name: repo-hygiene
 description: "Use when something must not live in a maintained source tree — paths, runtime state, data, duplicates."
-version: 1.0.0
+version: 1.1.0
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -48,6 +48,10 @@ Never keep two hand-maintained copies of the same content in a repo. One file is
 ### GC-96 — Run services and helper scripts at the least privilege they need
 
 Install as the privileged user when that is required, then run as an unprivileged user; keep binaries and configuration non-writable by the account that runs them; give a helper the narrowest remote credential that does its job. Privilege is a property of the running process, not of the installer, so "we installed it as root" is not a reason for it to run as root.
+
+### GC-101 — A task ends with the tree as it found it
+
+Scratch, probes, and machine-derived data live outside the tree or are removed when the task ends; the checkout returns to its prior branch and tip unless the change itself is the deliverable — a branch under review or a named worktree may stay, but the handoff names it. A dirty tree exports its cleanup to the next reader. Test: `git status --porcelain` shows only intended files, and no unowned worktrees linger.
 
 ## Verification
 

@@ -14,7 +14,7 @@ MIT — matches the origin of some integrated content.
 - skill-authoring owns GC-50..GC-59 (trigger-first descriptions, tag vocabulary, new-skill checklist, rule reachability, scoped knowledge, one home per guidance, load-frequency splits).
 - evidence-discipline owns GC-60..GC-72 (instrument validation, discriminating metrics, sample and spread, configuration-identical comparison, controls, artifact verification, model-produced evidence).
 - artifact-handoff owns GC-80..GC-84 (self-identifying artifacts, retained inputs, cache provenance, read-back, local vs remote state).
-- repo-hygiene owns GC-90..GC-96 (paths, runtime config, generic-module constants, machine-derived data, throwaway scripts, one canonical copy, least privilege).
+- repo-hygiene owns GC-90..GC-96 and GC-101 (paths, runtime config, generic-module constants, machine-derived data, throwaway scripts, one canonical copy, least privilege, tree-clean close).
 - upstream-hygiene owns the class-based leak ban, Step 0 discovery, and the human submission gate.
 - self-review-gate owns Gate 1/Gate 2, review hygiene, and the human-escalation triggers.
 
