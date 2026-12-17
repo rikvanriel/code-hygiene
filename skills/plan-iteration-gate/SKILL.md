@@ -1,7 +1,7 @@
 ---
 name: plan-iteration-gate
 description: "Use when refining a draft plan, stuck iterating, or deciding whether to escalate to a human. Converges via 5Q loop."
-version: 1.5.0
+version: 1.5.1
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -170,7 +170,7 @@ Brief carries: plan path + rev, prior verdicts (one line each on what changed), 
 
 **First-round briefs present finalists, not just the winner — when the choice is genuinely unclear** (top scores within noise, disagreement on effectiveness/simplicity/generality, or an irreversible downstream step depends on the pick). Present 2–4 finalists, one block each: mechanism, predicted failure, cheapest deciding test, what evidence flips the choice. Ask the reviewer to rank, name any missing family, and state the deciding evidence. Alternatives solve the same goal/spec — a different-problem alternative is scope creep. Padded variants sharing one failure mode are not finalists. Later rounds converge: chosen path + the discarded-approaches list only; re-open an alternative only on new evidence invalidating a premise it rested on. Clear choice → winner + one-line discarded list, no forced balance.
 
-Dispatch to a reviewer in a clean context (pin model + provider explicitly where your harness allows; keep the session alive for open-ended rounds) — the task board persists verdicts across context windows. Parent self-review does NOT satisfy external approval: every commit in an unpushed stack needs a reviewer verdict pinned to its exact hash; any amend (even message-only) moves the hash — re-confirm by range-diff against the approved tip, then present amended hashes for owner review. Standing reviewer requirements live in the reviewer role's persistent instructions, not each brief (one write, every round inherits it) — but role-memory rules bind only dispatches through that role; other routes need the brief text.
+Dispatch to a reviewer in a clean context (pin model + provider explicitly where your harness allows; keep the session alive for open-ended rounds) — verdicts must land in a durable record outside the reviewer session (task record where a board exists; otherwise the dispatcher's own notes or the brief file), so they survive across context windows. Parent self-review does NOT satisfy external approval: every commit in an unpushed stack needs a reviewer verdict pinned to its exact hash; any amend (even message-only) moves the hash — re-confirm by range-diff against the approved tip, then present amended hashes for owner review. Standing reviewer requirements live in the reviewer role's persistent instructions, not each brief (one write, every round inherits it) — but role-memory rules bind only dispatches through that role; other routes need the brief text.
 
 **Verdict words are fixed:** a review verdict is APPROVE, APPROVE-WITH-CHANGES, or CHANGES — in every round, paper or code. GO / NO-GO is reserved for measurement gates (uplift, effect size), never for a review verdict.
 
@@ -180,7 +180,7 @@ Final-round brief sets the convergence bar: APPROVE iff the fold (= the applied 
 
 ### Direct reviewer rounds (resume, not redispatch)
 
-Fallback when no reviewer session can be spawned or the plan lives outside the board — equivalent, and cheaper (session keeps prior verdicts):
+Fallback when no reviewer session can be spawned or the plan lives outside any task system — equivalent, and cheaper (session keeps prior verdicts):
 
 1. Round 1: a one-shot reviewer invocation taking the brief as a file, backgrounded with completion notification; brief points at the plan file, asks full read + verdict.
 2. Next rounds: resume that session, brief lists fold items by name, asks reviewer to verify each (quote new file:line), return APPROVE or only still-open items. Never a full re-review round 3+ — it re-litigates closed points.
@@ -188,7 +188,7 @@ Fallback when no reviewer session can be spawned or the plan lives outside the b
 
 ### Single lineage discipline
 
-One plan has one live lineage: one chain of revisions, rev N+1 replacing rev N. Before queueing a fix-up, list the board for same-plan tasks. No parallel lane on a different rev base — a reviewer cannot GO a rev built on the wrong base, however good each lane's fixes are. One writer per rev. Name the base rev (or attachment) in the brief. The deliverable lives on the durable path (`attachments/<task>/plan.md`), attached before completion with the inputs needed to regenerate it; a completion claim with no surviving artifact is a false completion. Verify GO there, not on scratch. Comment dead lanes with reason + replacing rev — a silent dead lane gets rediscovered and re-queued.
+One plan has one live lineage: one chain of revisions, rev N+1 replacing rev N. Before queueing a fix-up, check what already exists for same-plan work (board listing, prior tasks, files). No parallel lane on a different rev base — a reviewer cannot GO a rev built on the wrong base, however good each lane's fixes are. One writer per rev. Name the base rev (or attachment) in the brief. The deliverable lives on the durable path (`attachments/<task>/plan.md`), attached before completion with the inputs needed to regenerate it; a completion claim with no surviving artifact is a false completion. Verify GO there, not on scratch. Comment dead lanes with reason + replacing rev — a silent dead lane gets rediscovered and re-queued.
 
 Carry-backs: a follow-up-phase review can invalidate a premise the approved base shares. Fold it into the base as a gate prerequisite (a fix/check that must go green first), never a re-review of approved scope; name exactly which base legs it gates — base stays approved-but-blocked, not reopened.
 
@@ -204,7 +204,7 @@ Outcome contract in the task body, so the loop perpetuates itself:
 - CHANGES: findings as a comment, then next writer-revision task + next reviewer task (gated on the revision). Each revision a full replacement, not a patch note; each review marks every prior item closed/open/disputed-with-evidence.
 - Unanswerable blocking objection: blocking the task pending input — the only outcome that wakes the parent.
 
-Parent job = outer loop only: inspect the board before creating anything; notifications are pointers (read the handoff, not the summary); intervene only on deadlock/escalation. Re-checking a round the chain already queued wastes context — the next task existing is the signal. Verify every round's load-bearing claims against the tree (live probes, counts, arithmetic), not the plan text — a reviewer who only reads converges on internal consistency, never truth.
+Parent job = outer loop only: check what already exists before creating anything; completion notices are pointers (read the handoff, not the summary); intervene only on deadlock/escalation. Re-checking a round the chain already queued wastes context — the next task existing is the signal. Verify every round's load-bearing claims against the tree (live probes, counts, arithmetic), not the plan text — a reviewer who only reads converges on internal consistency, never truth.
 
 **Salvage a dead worker's partial output into the next brief.** Restarting from zero discards banked work and re-pays for the same findings.
 
