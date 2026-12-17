@@ -1,7 +1,7 @@
 ---
 name: reviewable-code
 description: "Use when producing code, commits, plans, or reviews for humans. One install, all hygiene rules as references."
-version: 1.1.1
+version: 1.1.2
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -56,6 +56,7 @@ The index below is generated from the source skills by `scripts/build-master.py`
 | Load this reference | Why now |
 |---|---|
 | `references/plan-iteration-gate.md` | drafting or refining a plan until writer and reviewer agree |
+| `references/change-splitting.md` | drafting the plan as small separately-testable steps, agreed with reviewers before implementing |
 | `references/factual-integrity.md` | every plan claim about existing code verified against the tree |
 
 ### Phase: Implement
@@ -90,6 +91,7 @@ The index below is generated from the source skills by `scripts/build-master.py`
 | Load this reference | Why now |
 |---|---|
 | `references/self-review-gate.md` | commit locally first, then judge the whole commit — message and diff together — pinned to its hash |
+| `references/change-splitting.md` | judging whether the commit is the one agreed step: one mechanism, bisectable |
 | `references/llm-tells.md` | final pass over the commit message text before the verdict |
 | `references/code-structure.md` | judging whether the shape under review is the right shape |
 | `references/changelog-quality.md` | reviewing the committed message (hash-pinned) |

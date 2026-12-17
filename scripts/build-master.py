@@ -41,6 +41,7 @@ PHASES = [
     ]),
     ("Plan", [
         ("plan-iteration-gate", "drafting or refining a plan until writer and reviewer agree"),
+        ("change-splitting", "drafting the plan as small separately-testable steps, agreed with reviewers before implementing"),
         ("factual-integrity", "every plan claim about existing code verified against the tree"),
     ]),
     ("Implement", [
@@ -63,6 +64,7 @@ PHASES = [
     ]),
     ("Commit locally + review", [
         ("self-review-gate", "commit locally first, then judge the whole commit — message and diff together — pinned to its hash"),
+        ("change-splitting", "judging whether the commit is the one agreed step: one mechanism, bisectable"),
         ("llm-tells", "final pass over the commit message text before the verdict"),
         ("code-structure", "judging whether the shape under review is the right shape"),
         ("changelog-quality", "reviewing the committed message (hash-pinned)"),
