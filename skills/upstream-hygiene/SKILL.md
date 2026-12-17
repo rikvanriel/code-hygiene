@@ -1,7 +1,7 @@
 ---
 name: upstream-hygiene
 description: "Use before commit, amend, push, or PR, or when cleaning a tainted message. Keeps private context out of public history."
-version: 2.1.1
+version: 2.1.2
 author: Rik van Riel, code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -92,6 +92,8 @@ Org-specific scanner (your internal domain suffixes, real home root regex, tool 
 A change is not submitted, posted, or published because it is finished: patches to an upstream list, a pull request on someone else's repository, a public issue, a comment on a tracker, a message to a maintainer — all of it waits for explicit human approval. Prepare it, report exactly what would be sent and where, and let the human send it. This holds even when the work is small and obviously correct, and even when the human asked for the change: asking for the work is not permission to publish it. When approval is given, the human is told what landed and where it can be read.
 
 ## Fixing Leaked History
+
+Merged commits are immutable history: never amend, rebase, or force-push a merged commit to change its content — follow-ups ship as new commits, and reviewers and bisect read history as written. Before rewriting any commit, prove it unmerged: `git branch -r --contains <hash>` must be empty. (Leak remediation on merged history is the maintainer's call, handled below.)
 
 If private context already shipped:
 
