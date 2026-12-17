@@ -84,6 +84,10 @@ declared_ids() {                # $1 = file
   } 2>/dev/null | sort -u
 }
 
+check_master_bundle() {           # $1 = root
+  python3 "$1/scripts/build-master.py" --check
+}
+
 check_id_declarations() {       # $1 = root
   local f id prev out=""
   for f in "$1"/skills/*/SKILL.md; do
@@ -178,7 +182,12 @@ selftest() {
   runs_fail "private path"
 
   fresh
+  printf '\nplanted line making the master bundle stale\n' >> "$base/skills/llm-tells/SKILL.md"
+  runs_fail "stale master bundle"
+
+  fresh
   printf '\nSee https://example.org/docs/reference for public documentation.\n' >> "$base/skills/llm-tells/SKILL.md"
+  (cd "$base" && python3 scripts/build-master.py >/dev/null)
   if (cd "$base" && bash scripts/check-hygiene.sh >/dev/null 2>&1); then
     echo "  ok   URL paths not flagged as local files"
   else
@@ -203,6 +212,7 @@ selftest() {
 
   fresh
   printf 'See /home/example-user/x and /data/<private> and TODO later.\n' >> "$base/skills/llm-tells/SKILL.md"
+  (cd "$base" && python3 scripts/build-master.py >/dev/null)
   if (cd "$base" && bash scripts/check-hygiene.sh >/dev/null 2>&1); then
     echo "  ok   placeholders not flagged (no false positive)"
   else
@@ -255,6 +265,9 @@ check_no_budget_claims "$REPO" && echo "PASS: budgets come from phases.py, entry
 
 echo "### Reference manifest"
 check_reference_manifest "$REPO" && echo "PASS: manifest sources and destinations are valid" || fail=1
+
+echo "### Master bundle freshness (reviewable-code)"
+check_master_bundle "$REPO" && echo "PASS: reviewable-code bundle matches source skills" || fail=1
 
 if [ -n "$TARGET" ]; then
   echo "### Commit message classes ($TARGET)"
