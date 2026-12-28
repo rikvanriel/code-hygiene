@@ -1,7 +1,7 @@
 ---
 name: reviewable-code
 description: "Use when producing code, commits, plans, or reviews for humans. One install, all hygiene rules as references."
-version: 1.2.3
+version: 1.2.4
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -15,7 +15,7 @@ metadata:
 
 This skill makes code, commits, plans, and reviews checkable by a human reader: problem-first commit messages with verified numbers, comments that state why and the invariant, small separately tested changes, and every claim tagged by its evidence. The core rules are inline below; all 18 code-hygiene skills are bundled under `references/`, loaded by project phase (Plan, Implement, Write, Measure, Commit + review, Hand off).
 
-Load this bundle when your agent cannot auto-load skills by name, or takes only one hygiene entry point. When individual skills auto-load, load those instead — never both.
+Load this bundle when your agent cannot auto-load skills reliably, or takes only one hygiene entry point. When individual skills auto-load, load those instead — never both.
 
 ## Core rules (inline; canonical text lives in the named skill)
 
