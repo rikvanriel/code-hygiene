@@ -245,7 +245,7 @@ def reference_files(name, splits):
     return files
 
 
-def index_section(names):
+def index_section(names, splits):
     lines = []
     for phase, entries in PHASES:
         lines += [f"### Phase: {phase}", "",
@@ -255,20 +255,23 @@ def index_section(names):
             if sections:
                 for s in sections:
                     lines.append(f"| `references/{skill}/{s}.md` | {when} |")
+            elif skill in splits:
+                for s in splits[skill]:
+                    lines.append(f"| `references/{skill}/{s}.md` | {when} |")
             else:
                 lines.append(f"| `references/{skill}.md` | {when} |")
         lines.append("")
     return "\n".join(lines) + "\n"
 
 
-def master_with_index(names):
+def master_with_index(names, splits):
     path = MASTER / "SKILL.md"
     text = path.read_text()
     if BEGIN not in text or END not in text:
         raise SystemExit(f"master SKILL.md lacks index markers:\n{BEGIN}\n{END}")
     pre, rest = text.split(BEGIN, 1)
     _, post = rest.split(END, 1)
-    return pre + BEGIN + "\n\n" + index_section(names) + "\n" + END + post
+    return pre + BEGIN + "\n\n" + index_section(names, splits) + "\n" + END + post
 
 
 def manifest_with_rows(names, splits):
@@ -297,13 +300,26 @@ def manifest_with_rows(names, splits):
     return "\n".join(rows) + "\n"
 
 
+def bump_master_version(text):
+    m = re.search(r"^version: (\d+)\.(\d+)\.(\d+)$", text, re.M)
+    if not m:
+        return text
+    bumped = f"version: {m.group(1)}.{m.group(2)}.{int(m.group(3)) + 1}"
+    return text[:m.start()] + bumped + text[m.end():]
+
+
 def planned(names, splits):
     """path -> content for every file the builder owns."""
     files = {}
     for n in names:
         files.update(reference_files(n, splits))
-    files[MASTER / "SKILL.md"] = master_with_index(names)
+    files[MASTER / "SKILL.md"] = master_with_index(names, splits)
     files[SKILLS / "references.manifest"] = manifest_with_rows(names, splits)
+    differs = any(not p.is_file() or p.read_text() != c
+                  for p, c in files.items())
+    if differs:
+        key = MASTER / "SKILL.md"
+        files[key] = bump_master_version(files[key])
     return files
 
 

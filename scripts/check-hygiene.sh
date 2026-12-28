@@ -88,6 +88,29 @@ check_master_bundle() {           # $1 = root
   python3 "$1/scripts/build-master.py" --check
 }
 
+check_master_index_links() {      # $1 = root
+  local root="$1" p rc=0
+  for p in $(grep -oE 'references/[A-Za-z0-9._/-]+\.md' \
+      "$root/skills/reviewable-code/SKILL.md" | sort -u); do
+    [ -f "$root/skills/reviewable-code/$p" ] || {
+      echo "FAIL: master index names missing file $p"; rc=1; }
+  done
+  return $rc
+}
+
+check_master_citations() {        # $1 = root
+  local root="$1" skill id rc=0
+  while read -r skill id; do
+    [ -n "$skill" ] || continue
+    declared_ids "$root/skills/$skill/SKILL.md" | grep -qx "$id" || {
+      echo "FAIL: master cites $id in $skill, which does not declare it"; rc=1; }
+  done <<< "$(awk '/BEGIN GENERATED INDEX/{exit} {print}' \
+      "$root/skills/reviewable-code/SKILL.md" \
+      | grep -oE '`[a-z][a-z0-9-]*` GC-[0-9]+' \
+      | sed 's/`//g' | sort -u)"
+  return $rc
+}
+
 check_id_declarations() {       # $1 = root
   local f id prev out=""
   for f in "$1"/skills/*/SKILL.md; do
@@ -211,6 +234,14 @@ selftest() {
   runs_fail "broken reference manifest"
 
   fresh
+  printf '\nSee `references/planted-missing.md` for the planted rule.\n' >> "$base/skills/reviewable-code/SKILL.md"
+  runs_fail "broken master index link"
+
+  fresh
+  python3 -c "import pathlib; p = pathlib.Path('$base/skills/reviewable-code/SKILL.md'); p.write_text(p.read_text().replace('GC-10/GC-11', 'GC-999/GC-11', 1))"
+  runs_fail "bogus master citation"
+
+  fresh
   printf 'See /home/example-user/x and /data/<private> and TODO later.\n' >> "$base/skills/llm-tells/SKILL.md"
   (cd "$base" && python3 scripts/build-master.py >/dev/null)
   if (cd "$base" && bash scripts/check-hygiene.sh >/dev/null 2>&1); then
@@ -268,6 +299,12 @@ check_reference_manifest "$REPO" && echo "PASS: manifest sources and destination
 
 echo "### Master bundle freshness (reviewable-code)"
 check_master_bundle "$REPO" && echo "PASS: reviewable-code bundle matches source skills" || fail=1
+
+echo "### Master index links (reviewable-code)"
+check_master_index_links "$REPO" && echo "PASS: every index path exists on disk" || fail=1
+
+echo "### Master citations (reviewable-code)"
+check_master_citations "$REPO" && echo "PASS: every GC-ID cited in the core list is declared by its named skill" || fail=1
 
 if [ -n "$TARGET" ]; then
   echo "### Commit message classes ($TARGET)"

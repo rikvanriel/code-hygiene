@@ -1,7 +1,7 @@
 ---
 name: reviewable-code
 description: "Use when producing code, commits, plans, or reviews for humans. One install, all hygiene rules as references."
-version: 1.2.3
+version: 1.2.4
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -13,9 +13,9 @@ metadata:
 
 # Reviewable Code — the code-hygiene master skill
 
-You are reading this because only one hygiene entry point can be loaded, or loading skills by name is unreliable in your agent. This skill is the whole code-hygiene rule set in one install: the core rules inline below, and every individual skill bundled under `references/`, loaded on demand by path.
+This skill makes code, commits, plans, and reviews checkable by a human reader: problem-first commit messages with verified numbers, comments that state why and the invariant, small separately tested changes, and every claim tagged by its evidence. The core rules are inline below; all 18 code-hygiene skills are bundled under `references/`, loaded by project phase (Plan, Implement, Write, Measure, Commit + review, Hand off).
 
-If your agent loads individual skills by name reliably, prefer those skills directly and skip this bundle — same rules, less duplication. Load this bundle *instead of* the individual hygiene skills, never in addition to them.
+Load this bundle when your agent cannot auto-load skills reliably, or takes only one hygiene entry point. When individual skills auto-load, load those instead — never both.
 
 ## Core rules (inline; canonical text lives in the named skill)
 
@@ -23,7 +23,7 @@ If your agent loads individual skills by name reliably, prefer those skills dire
 - Every number in a message or report states its setup and comparison target; verify every hash, count, and claim against the tree before writing it (`factual-integrity`, `evidence-discipline`).
 - Comments explain WHY and the invariant, in the current state's terms — never what the code does, never history (`comment-quality` GC-20).
 - Names and stored tokens mean something to a cold reader; grep the diff for plan-stage labels (`comment-quality` GC-99).
-- Plain words, defined at first use; one term, one meaning; actor + action + object in every sentence (`changelog-quality` GC-97, `comment-quality` GC-99).
+- Plain words, defined at first use; one term, one meaning; actor + action + object in every sentence (`changelog-quality` GC-97).
 - Small, checkable changes: one purpose per commit, each step leaves the tree working with its own test (`change-splitting`).
 - No private paths, hostnames, internal tooling, or cross-project references in anything external (`upstream-hygiene`, `comment-quality` GC-24).
 - Plans iterate through five questions — wrong, better way, missing, boundaries, plain words — until a clean sweep (`plan-iteration-gate`).
