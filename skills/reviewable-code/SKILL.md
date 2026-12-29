@@ -13,7 +13,9 @@ metadata:
 
 # Reviewable Code — the code-hygiene master skill
 
-This skill makes code, commits, plans, and reviews checkable by a human reader: problem-first commit messages with verified numbers, comments that state why and the invariant, small separately tested changes, and every claim tagged by its evidence. The core rules are inline below; all 18 code-hygiene skills are bundled under `references/`, loaded by project phase (Plan, Implement, Write, Measure, Commit + review, Hand off).
+Reviewable Code is the quality layer of an AI-assisted software factory. Use it whenever you are about to create code, a plan, a commit, or a review for a human — your own change heading to a teammate or an upstream maintainer, or an AI agent's change you are judging. It carries the work through the whole journey, from discovering the problem through planning, building, documenting, measuring, reviewing, and handing off, with a defined check at every stage and a human gate before anything leaves, so what reaches the reviewer is small, evidenced, and verifiable.
+
+Use it when a change has to survive somebody else's scrutiny: preparing a patch series for an upstream maintainer, deciding whether to accept an agent's work, writing a plan several reviewers must agree on, defending a performance claim, handing work to the next person, or simply producing something you can understand in the future. In each case the payoff is a reviewer who can verify instead of taking your word for it — and say yes, or point exactly at what is wrong.
 
 Load this bundle when your agent cannot auto-load skills reliably, or takes only one hygiene entry point. When individual skills auto-load, load those instead — never both.
 
