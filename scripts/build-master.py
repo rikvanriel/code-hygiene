@@ -9,7 +9,7 @@ Sources stay canonical. This script generates, deterministically:
   - skills/reviewable-code/references/<skill>.md   (body of each source skill)
   - for skills over SPLIT_OVER body lines: references/<skill>/<section>.md
     per heading, so a phase entry can load only the sections it needs
-  - the index between markers in the master SKILL.md, grouped by project
+  - the index after the Index heading in the master SKILL.md, grouped by project
     phase (load this set before starting that phase; cumulative)
   - the reviewable-code rows of skills/references.manifest
 
@@ -28,8 +28,7 @@ REPO = Path(__file__).resolve().parent.parent
 SKILLS = REPO / "skills"
 MASTER = SKILLS / "reviewable-code"
 EXCLUDE = {"reviewable-code", "catalog"}
-BEGIN = "<!-- BEGIN GENERATED INDEX -->"
-END = "<!-- END GENERATED INDEX -->"
+INDEX_HEADING = "## Index — load on demand"
 
 # Project phase -> ordered (skill, when-to-load-in-this-phase[, sections])
 # entries. A skill may appear in several phases with a different reason
@@ -256,11 +255,13 @@ def index_section(names, splits):
 def master_with_index(names, splits):
     path = MASTER / "SKILL.md"
     text = path.read_text()
-    if BEGIN not in text or END not in text:
-        raise SystemExit(f"master SKILL.md lacks index markers:\n{BEGIN}\n{END}")
-    pre, rest = text.split(BEGIN, 1)
-    _, post = rest.split(END, 1)
-    return pre + BEGIN + "\n\n" + index_section(names, splits) + "\n" + END + post
+    if INDEX_HEADING not in text:
+        raise SystemExit(f"master SKILL.md lacks index heading:\n{INDEX_HEADING}")
+    pre, rest = text.split(INDEX_HEADING, 1)
+    m = re.search(r"\n## ", rest)
+    post = rest[m.start():] if m else ""
+    body = index_section(names, splits).rstrip("\n")
+    return pre + INDEX_HEADING + "\n\n" + body + "\n" + post
 
 
 def manifest_with_rows(names, splits):

@@ -13,7 +13,7 @@
 
 ## License
 
-MIT (same as this repo, sync purposely).
+MIT (same as this bundle, synced purposely).
 
 ## Use with
 

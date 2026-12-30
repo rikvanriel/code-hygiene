@@ -1,7 +1,7 @@
 ---
 name: self-review-gate
 description: "Use before final output on non-trivial work, or before irreversible or externally visible steps. Checks wrong, better ways, missing, positive framing, and cuts."
-version: 1.5.2
+version: 1.5.3
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -74,8 +74,8 @@ Rules:
 - First line / description must provide checkable capability (what it provides, how installed, what outcome).
 - Bad: "This repo is agent-agnostic, project-agnostic, kernel-free" — defines by negation, leaks internal history, forces reader to reconstruct capability from exclusions.
 - Good: "Make AI-generated patches easy to review: lintable commits, WHY comments, checkable change splitting, installable via AGENTS.md / CLAUDE.md / .cursor/ with confirmation gate".
-- History ("started from ... but generalized"), exclusions ("we don't do ..."), and strict-project specifics belong in CONTRIBUTING provenance or docs/references/<example>.md as worked example — not in README tagline or normative skill description frontmatter.
-- Encode as generic rule in docs/generic-principles.md "Positive framing" and check here in cut + llm-tells as "defines by negation".
+- History ("started from ... but generalized"), exclusions ("we don't do ..."), and strict-project specifics belong in CONTRIBUTING provenance or a worked-example reference doc — not in README tagline or normative skill description frontmatter.
+- Encode as a generic rule in `references/generic-principles.md` ("Positive framing" in this bundle) and check here in cut + llm-tells as "defines by negation".
 
 ### (e) Cut test
 

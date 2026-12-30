@@ -86,7 +86,7 @@ Write what it does, what it returns, and what the caller must do ("Return false 
 
 ## Positive framing for comments too
 
-Applies from generic-principles "Positive framing". Comment that says "This is not kernel code" or "This is not X" is defining by negation — rewrite to what it IS and its contract. Provenance ("was previously ...") belongs in commit message or docs/references, not in code comment that ships.
+Applies from generic-principles "Positive framing". Comment that says "This is not kernel code" or "This is not X" is defining by negation — rewrite to what it IS and its contract. Provenance ("was previously ...") belongs in the commit message or a provenance/reference doc, not in a code comment that ships.
 
 ## Verification
 

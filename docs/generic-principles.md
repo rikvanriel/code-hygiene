@@ -73,8 +73,8 @@
 ## Documentation — positive framing
 
 - **Say what it IS, not what it isn't.** First-line description must provide checkable capability, not list of excluded origins. Bad: "This repo is X-free / not Y / no Z". Good: "Make AI-generated patches easy to review: lintable commits, WHY comments, checkable change splitting, installable via AGENTS.md / CLAUDE.md / .cursor".
-- History ("started from ... but generalized"), exclusions ("we don't do ..."), and strict-project specifics belong in `CONTRIBUTING.md` provenance or `docs/references/<example>.md` as worked example — not in README tagline or normative skill description.
-- This applies to own docs: README, `docs/`, skill description frontmatter. If you catch a doc defining by negation, rewrite to positive capability + link to provenance doc.
+- History ("started from ... but generalized"), exclusions ("we don't do ..."), and strict-project specifics belong in `CONTRIBUTING.md` provenance or a worked-example reference doc — not in README tagline or normative skill description.
+- This applies to own docs: README, the project docs, skill description frontmatter. If you catch a doc defining by negation, rewrite to positive capability + link to provenance doc.
 
 Why: reader arriving via search needs to decide in 5 sec what they get. Defining by negation forces reader to reconstruct what *is* from what *isn't* — extra hop, plus leaks internal history that's not actionable for external adopter.
 

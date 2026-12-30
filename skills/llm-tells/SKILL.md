@@ -1,7 +1,7 @@
 ---
 name: llm-tells
 description: "Use as a final pass before commit or PR, or when text sounds AI-generated. Strips AI tells from code, comments, changelogs."
-version: 1.1.2
+version: 1.1.3
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -40,7 +40,7 @@ Scope: text your patch adds/changes. Pre-existing prose out of scope — rewriti
 
 ## Positive framing — defines by negation (new)
 
-- [ ] Tagline / first paragraph / skill description defines by what repo/thing *isn't* ("kernel-free", "not X", "no Y", "non-Z") → rewrite to what it IS and provides (capability, installable via, outcome). History / exclusion belongs in CONTRIBUTING provenance or docs/references/<example>.md as worked example, not in README tagline or normative skill description.
+- [ ] Tagline / first paragraph / skill description defines by what repo/thing *isn't* ("kernel-free", "not X", "no Y", "non-Z") → rewrite to what it IS and provides (capability, installable via, outcome). History / exclusion belongs in CONTRIBUTING provenance or a worked-example reference doc, not in README tagline or normative skill description.
 - [ ] Doc contains "This is not ...", "This repo is ...-free" in first 3 paragraphs → fix.
 - [ ] On fix, link to `references/generic-principles.md` "Positive framing", where the rule is encoded.
 
@@ -71,6 +71,6 @@ Why: reader via search needs decide in 5 sec what they get. Defining by negation
 ```bash
 # Generic slop markers (placeholder check — adjust)
 rg -n "robust|seamless|comprehensive|elegant" src/ 2>/dev/null | head
-# Positive framing quick scan (first 3 paragraphs of docs/)
+# Positive framing quick scan (first 3 paragraphs of the docs)
 sed -n '1,10p' README.md | grep -i "not.*\|free\|non-" && echo "REVIEW: defines by negation?" || echo "OK"
 ```
