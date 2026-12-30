@@ -1,7 +1,7 @@
 ---
 name: change-splitting
 description: "Use when committing or splitting a large change — tests whether it splits into easy-to-review smaller changes: mixed subjects, mechanical change, buried helper, broken bisect."
-version: 1.0.4
+version: 1.0.5
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -72,7 +72,7 @@ State cross-patch ordering, prerequisites, dep notes in cover letter / PR descri
 
 A rename, a moved file, an extracted helper, a changed flag, a removed key or field: the change is finished when every reference has been updated — code, tests, docs, config, examples, comments — and every touched file still parses. Grep the whole tree for the old name rather than fixing the call sites that compiled loudly: the ones that fail silently (a string in a config, a name in documentation, a dynamic lookup) are exactly the ones a compiler will not find. Report the grep you ran and its result as the completion evidence.
 
-A removal carries the reverse obligation: nothing may still ASSERT what was removed. A docstring promising a key the function no longer returns, or a comment justifying its own field by a diagnosis that was retracted elsewhere, is the same defect as a dangling call — the reader is sent after behaviour that does not exist. `comment-quality` GC-23 owns how the surviving text is worded; `scripts/check-comment-drift.py` reports the survivors mechanically.
+A removal carries the reverse obligation: nothing may still ASSERT what was removed. A docstring promising a key the function no longer returns, or a comment justifying its own field by a diagnosis that was retracted elsewhere, is the same defect as a dangling call — the reader is sent after behaviour that does not exist. `comment-quality` GC-23 owns how the surviving text is worded; a comment-drift scan (where the project provides one) reports the survivors mechanically.
 
 ## 4Q gate
 
@@ -87,7 +87,7 @@ Converged = one full iteration no new finding across all 4. Trend shrinking -> k
 
 ```bash
 # the repo's own gates, for example:
-./scripts/check-hygiene.sh HEAD        # freshness/consistency gate
+# run the project's check/lint gate over HEAD  # freshness/consistency gate
 <repo phase/test entry point> 2>&1 | tail -n 20
 # Churn check: per-commit summed additions vs series-net per file.
 # sum+ >> net+ means an early patch introduced code a later patch

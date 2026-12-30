@@ -26,7 +26,7 @@ echo '{extends:["@commitlint/config-conventional"]}' > commitlint.config.json
 npx husky set .husky/commit-msg "npx commitlint --edit $1"
 ```
 
-Plus `./scripts/check-hygiene.sh HEAD` still for upstream-hygiene banned classes.
+Plus the project's own hygiene/class scan over HEAD still for upstream-hygiene banned classes, if the project provides one.
 
 ## When not to use
 

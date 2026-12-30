@@ -1,7 +1,7 @@
 ---
 name: systematic-debugging
 description: "Use when debugging a failure — failing test, crash, broken behavior, or flake. Finds root cause before fixing."
-version: 1.0.1
+version: 1.0.2
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -66,7 +66,7 @@ Converged = one iteration no new finding across all 4. Trend shrinking keep goin
 ```bash
 git grep -n "callback\|complete\|queue_work\|mod_timer\|show(" -- <pattern> | head -n 50
 make check && ./repro.sh && echo PASS
-./scripts/check-hygiene.sh HEAD
+# run the project's check/lint gate over HEAD
 ```
 
 ## Related

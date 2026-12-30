@@ -1,7 +1,7 @@
 ---
 name: changelog-quality
 description: "Use when drafting or reviewing a commit message, changelog entry, diff summary, test plan, cover letter, or PR description. States problem, cause, fix invariant."
-version: 1.1.0
+version: 1.1.1
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -137,7 +137,7 @@ A token rename greps the messages as well as the tree: `git log --format=%B` mus
 ```bash
 git log -1 --pretty=%B > "${TMPDIR:-/tmp}/msg"
 awk 'NR==1{print length": "$0} length>50 && NR==1{print "FAIL subject >50"}' "${TMPDIR:-/tmp}/msg"
-./scripts/check-hygiene.sh --msg "${TMPDIR:-/tmp}/msg" 2>&1 | head -n 20
+# run the project's commit-message lint on "${TMPDIR:-/tmp}/msg"
 # Series audit before submitting a stack: every subject, not just HEAD.
 git log --format='%h %s' origin/main..HEAD | while read h s; do
   n=$(git log -1 --format=%s $h | wc -m); [ $((n-1)) -gt 50 ] && echo "$h LONG: $s"

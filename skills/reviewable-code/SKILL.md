@@ -1,7 +1,7 @@
 ---
 name: reviewable-code
 description: "Use when producing code, commits, plans, or reviews for humans. One install, all hygiene rules as references."
-version: 1.2.4
+version: 1.2.5
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -13,7 +13,9 @@ metadata:
 
 # Reviewable Code — the code-hygiene master skill
 
-This skill makes code, commits, plans, and reviews checkable by a human reader: problem-first commit messages with verified numbers, comments that state why and the invariant, small separately tested changes, and every claim tagged by its evidence. The core rules are inline below; all 18 code-hygiene skills are bundled under `references/`, loaded by project phase (Plan, Implement, Write, Measure, Commit + review, Hand off).
+Reviewable Code is the quality layer of an AI-assisted software factory. Use it whenever you are about to create code, a plan, a commit, or a review for a human — your own change heading to a teammate or an upstream maintainer, or an AI agent's change you are judging. It carries the work through the whole journey, from discovering the problem through planning, building, documenting, measuring, reviewing, and handing off, with a defined check at every stage and a human gate before anything leaves, so what reaches the reviewer is small, evidenced, and verifiable.
+
+Use it when a change has to survive somebody else's scrutiny: preparing a patch series for an upstream maintainer, deciding whether to accept an agent's work, writing a plan several reviewers must agree on, defending a performance claim, handing work to the next person, or simply producing something you can understand in the future. In each case the payoff is a reviewer who can verify instead of taking your word for it — and say yes, or point exactly at what is wrong.
 
 Load this bundle when your agent cannot auto-load skills reliably, or takes only one hygiene entry point. When individual skills auto-load, load those instead — never both.
 
@@ -32,7 +34,7 @@ Load this bundle when your agent cannot auto-load skills reliably, or takes only
 
 ## Loading references by phase
 
-The index below is generated from the source skills by `scripts/build-master.py` — one file per skill under `references/` (per section file for oversized skills), grouped by project phase. Rules:
+The index below lists one file per skill under `references/` (per section file for oversized skills), grouped by project phase. Rules:
 
 1. Before starting a phase, load that phase's set in the order listed. Entering a later phase mid-task (plan done, now implementing; code done, now reviewing) loads its set at that moment — do not wait for a new task. Looping back after review — findings sending you to plan or implement again — counts as entering that phase: load its set then, if not already loaded. You owe only the phases you actually pass through, in the role you are in: a reviewer entering at Commit locally + review loads that set (plus the named Plan sections for the on-plan check), not Discover through Write; a skill editor entering at Edit a skill loads that set alone. An earlier phase's set is owed only when you touch its work or must judge its artifact — never backfill phases you do not enter.
 2. Loading is cumulative across phases: once loaded, a reference stays loaded for the rest of the task. Nothing unloads mid-task.
@@ -41,7 +43,7 @@ The index below is generated from the source skills by `scripts/build-master.py`
 
 ## Index — load on demand
 
-<!-- BEGIN GENERATED INDEX (scripts/build-master.py; do not edit by hand) -->
+<!-- BEGIN GENERATED INDEX -->
 
 ### Phase: Discover / spec
 
@@ -145,7 +147,3 @@ The index below is generated from the source skills by `scripts/build-master.py`
 
 
 <!-- END GENERATED INDEX -->
-
-## Maintaining this bundle
-
-The individual skills under `skills/` are canonical; this bundle is generated (pattern: `skill-authoring` GC-63). Edit a source skill, then run `scripts/build-master.py` (in a checkout of this repo) and commit the regenerated `references/`, index, and manifest rows together. `scripts/check-hygiene.sh` fails on a stale bundle.

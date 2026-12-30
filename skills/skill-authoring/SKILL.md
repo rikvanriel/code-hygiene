@@ -1,7 +1,7 @@
 ---
 name: skill-authoring
 description: "Use when writing, editing, or reviewing a skill's description, tags, structure, or size. Matches triggers to loading context."
-version: 1.1.1
+version: 1.1.2
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -109,9 +109,9 @@ Prose describes, examples get copied — usually without reading the rest. A ski
 ## Verification
 
 ```bash
-./scripts/check-hygiene.sh HEAD
+# run the project's check/lint gate over HEAD
 grep -nE "owns GC-" CONTRIBUTING.md                                       # the range map: allocate outside every declared span
 grep -h "^description:" skills/*/SKILL.md | awk '{ print length($0) }'  # descriptions stay one line
 awk 'length($0)>=80' skills/*/SKILL.md | sed 's/^ *//' | sort | uniq -d   # duplicated guidance to read
-./scripts/phases.py --phase 4                                             # what a phase costs, from the source
+# measure what a phase costs (the skill's own line/token count), from the source
 ```
