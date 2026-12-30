@@ -1,7 +1,7 @@
 ---
 name: pre-commit-check
 description: "Use before commit or push, or when asking if work is ready. Runs hygiene, changelog, and never-invent gates."
-version: 1.0.2
+version: 1.0.3
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -35,10 +35,10 @@ Before git commit, commit --amend, opening a PR, or any push of series that ship
 
 4. Upstream hygiene class check: no private infra hostnames, no local absolute paths under private mount, no internal tooling, no cross-project lore, no personal TODO handles. Examples use example.invalid / example-user placeholder only.
    ```bash
-   ./scripts/check-hygiene.sh HEAD
+   # the project's hygiene/class scan over HEAD (private-path and leak checks), if the project provides one
    ```
 
-5. Agent discovery consistency: root AGENTS.md canonical, root CLAUDE.md a short shim pointing back, generator output carrying gates (b) and (c) — verified via `./scripts/build-template.py --profile full` piped to grep, not by diffing checked-in copies (templates/ is generated and git-ignored).
+5. Agent discovery consistency: root AGENTS.md canonical, root CLAUDE.md a short shim pointing back, generator output carrying gates (b) and (c) — verified by running the project's generator and grepping its output, not by diffing checked-in copies.
 
 6. LLM tells final pass: tagline first 3 paras not defining by negation not X/...-free, no over-bulleting, no marketing robust/seamless/elegant, no hedging Notably/Importantly.
 
@@ -57,7 +57,7 @@ Before git commit, commit --amend, opening a PR, or any push of series that ship
 
 12. Removal and rename drift: for every identifier whose behaviour this change removes or renames, grep the whole tree for the old name and leave nothing still asserting it — code, tests, docs, comments, docstrings. A docstring naming a key, parameter or field that no longer exists is a FALSE CONTRACT and fails this gate; the retraction itself belongs in the changelog, not in the comment.
     ```bash
-    ./scripts/check-comment-drift.py "$PWD" HEAD
+    # the project's comment-drift scan over HEAD, if the project provides one
     ```
 
 ## Human escalation format
@@ -73,7 +73,7 @@ Never auto-skip gate as filler — if can decide with discovery within 2 searche
 
 ## 4Q on this gate itself
 
-(a) Wrong? Does a check miss a case that leaked before per CONTRIBUTING learnings? **A check never seen failing is unverified — prove the red before trusting the green:** after writing or changing any scan, plant a violation and watch it fail (`./scripts/check-hygiene.sh --selftest` does this per gate in a temp tree). An earlier leak scan used an unsupported regex, errored on every run, and reported PASS indefinitely — green since birth, catching nothing.
+(a) Wrong? Does a check miss a case that leaked before per CONTRIBUTING learnings? **A check never seen failing is unverified — prove the red before trusting the green:** after writing or changing any scan, plant a violation and watch it fail (the project's check script should do this per gate in a temp tree). An earlier leak scan used an unsupported regex, errored on every run, and reported PASS indefinitely — green since birth, catching nothing.
 (b) Better way? Existing generic mechanism already checks e.g. make lint — reuse vs duplicate? State if none beats with tradeoff.
 (c) Missing? Rollback if push fails, failure notification path, observability per verification step, boundary empty repo/full disk/concurrent push, what stays out of scope, who owns failure notification.
 (d) Boundaries explicit? Which checks are org-specific private overlay ~/.config/hygiene/extra-check.sh vs public core? Scope positive: provides verification gate with explicit confirmation, not "not auto-fix" only.

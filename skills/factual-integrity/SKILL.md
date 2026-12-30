@@ -1,7 +1,7 @@
 ---
 name: factual-integrity
 description: "Use when writing or verifying claims — numbers, hashes, quotes, perf results. Sources or TODOs it."
-version: 1.0.1
+version: 1.0.2
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -41,7 +41,7 @@ When porting onto newer base, every number, error message, function size, and re
 
 ### GC-06 — Treat unverified prose as a bug on par with wrong code
 
-Unverified "improves performance by 10%" without measurement is a bug. Gate with `scripts/check-hygiene.sh`.
+Unverified "improves performance by 10%" without measurement is a bug. Gate it with the project's checks.
 
 ### GC-07 — A failure is not a value
 

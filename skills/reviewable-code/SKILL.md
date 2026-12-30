@@ -1,7 +1,7 @@
 ---
 name: reviewable-code
 description: "Use when producing code, commits, plans, or reviews for humans. One install, all hygiene rules as references."
-version: 1.2.4
+version: 1.2.5
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -34,7 +34,7 @@ Load this bundle when your agent cannot auto-load skills reliably, or takes only
 
 ## Loading references by phase
 
-The index below is generated from the source skills by `scripts/build-master.py` — one file per skill under `references/` (per section file for oversized skills), grouped by project phase. Rules:
+The index below lists one file per skill under `references/` (per section file for oversized skills), grouped by project phase. Rules:
 
 1. Before starting a phase, load that phase's set in the order listed. Entering a later phase mid-task (plan done, now implementing; code done, now reviewing) loads its set at that moment — do not wait for a new task. Looping back after review — findings sending you to plan or implement again — counts as entering that phase: load its set then, if not already loaded. You owe only the phases you actually pass through, in the role you are in: a reviewer entering at Commit locally + review loads that set (plus the named Plan sections for the on-plan check), not Discover through Write; a skill editor entering at Edit a skill loads that set alone. An earlier phase's set is owed only when you touch its work or must judge its artifact — never backfill phases you do not enter.
 2. Loading is cumulative across phases: once loaded, a reference stays loaded for the rest of the task. Nothing unloads mid-task.
@@ -43,7 +43,7 @@ The index below is generated from the source skills by `scripts/build-master.py`
 
 ## Index — load on demand
 
-<!-- BEGIN GENERATED INDEX (scripts/build-master.py; do not edit by hand) -->
+<!-- BEGIN GENERATED INDEX -->
 
 ### Phase: Discover / spec
 
@@ -147,7 +147,3 @@ The index below is generated from the source skills by `scripts/build-master.py`
 
 
 <!-- END GENERATED INDEX -->
-
-## Maintaining this bundle
-
-The individual skills under `skills/` are canonical; this bundle is generated (pattern: `skill-authoring` GC-63). Edit a source skill, then run `scripts/build-master.py` (in a checkout of this repo) and commit the regenerated `references/`, index, and manifest rows together. `scripts/check-hygiene.sh` fails on a stale bundle.

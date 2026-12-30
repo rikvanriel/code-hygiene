@@ -1,7 +1,7 @@
 ---
 name: language-style-sampling
 description: "Use when working in an unfamiliar language or matching an unfamiliar codebase style. Derives a style guide by sampling."
-version: 1.0.0
+version: 1.0.1
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -39,7 +39,7 @@ Before authoring new skill or CONTRIBUTING style section for language/project wh
 
 4. Verify by scoring real diffs:
    - Run sampled rules against 2-3 recent diffs, note true positive rate. Rework if <50% actionable.
-   - Dogfood: ./scripts/check-hygiene.sh variant for language-specific lint if project has one.
+   - Dogfood: the project's check script, with a variant for language-specific lint if the project has one.
 
 ## Example generic
 
@@ -66,7 +66,7 @@ Before authoring new skill or CONTRIBUTING style section for language/project wh
 
 ```bash
 ls -R <sample-path>/ | head -n 50; wc -l <sample-files>
-./scripts/check-hygiene.sh HEAD 2>&1 | tail -n 20
+# run the project's check/lint gate over HEAD
 ```
 
 ## Related
