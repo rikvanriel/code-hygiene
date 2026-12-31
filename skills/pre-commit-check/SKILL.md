@@ -1,7 +1,7 @@
 ---
 name: pre-commit-check
 description: "Use before commit or push, or when asking if work is ready. Runs hygiene, changelog, and never-invent gates."
-version: 1.0.3
+version: 1.0.4
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -80,7 +80,7 @@ Never auto-skip gate as filler — if can decide with discovery within 2 searche
 
 ## Related
 
-- upstream-hygiene owns banned classes — this wraps its check-hygiene.sh
+- upstream-hygiene owns banned classes — this wraps its hygiene scan
 - changelog-quality GC-10..GC-17 owns subject cap
 - factual-integrity R0 never invent
 - project-discovery Step0 ordered search

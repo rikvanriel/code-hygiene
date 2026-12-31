@@ -104,7 +104,7 @@ check_master_citations() {        # $1 = root
     [ -n "$skill" ] || continue
     declared_ids "$root/skills/$skill/SKILL.md" | grep -qx "$id" || {
       echo "FAIL: master cites $id in $skill, which does not declare it"; rc=1; }
-  done <<< "$(awk '/BEGIN GENERATED INDEX/{exit} {print}' \
+  done <<< "$(awk '/^## Index — load on demand/{exit} {print}' \
       "$root/skills/reviewable-code/SKILL.md" \
       | grep -oE '`[a-z][a-z0-9-]*` GC-[0-9]+' \
       | sed 's/`//g' | sort -u)"

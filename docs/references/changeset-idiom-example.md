@@ -57,15 +57,9 @@ MIT.
   a project that ships 72-char conventional-commit subjects is a project that
   ships 72-char subjects.
 
-## Install / wiring
+## Where it lives in this bundle
 
-Via `skills/references.manifest` (columns are tab-separated there; spaces shown):
-
-```bash
-project-discovery    references/changeset-idiom-example.md    docs/references/changeset-idiom-example.md
-comment-quality    references/changeset-idiom-example.md    docs/references/changeset-idiom-example.md
-changelog-quality    references/changeset-idiom-example.md    docs/references/changeset-idiom-example.md
-```
+This worked example ships as `references/changeset-idiom-example.md`. The skills it feeds are `references/project-discovery.md`, `references/comment-quality.md`, and `references/changelog-quality.md` in this bundle.
 
 ## When not to use
 
@@ -78,5 +72,5 @@ changelog-quality    references/changeset-idiom-example.md    docs/references/ch
 
 ## Link
 
-- Owning rule: `skills/project-discovery/SKILL.md` § "Match the project's idiom — comments and changelog"
-- Pattern model: `docs/references/kernel-style-as-example.md` (worked-example reference convention)
+- Owning rule: `references/project-discovery.md` § "Match the project's idiom — comments and changelog"
+- Pattern model: `references/kernel-style-as-example.md` (worked-example reference convention)

@@ -69,7 +69,7 @@ Never auto-skip gate as filler — if can decide with discovery within 2 searche
 
 ## Related
 
-- upstream-hygiene owns banned classes — this wraps its check-hygiene.sh
+- upstream-hygiene owns banned classes — this wraps its hygiene scan
 - changelog-quality GC-10..GC-17 owns subject cap
 - factual-integrity R0 never invent
 - project-discovery Step0 ordered search

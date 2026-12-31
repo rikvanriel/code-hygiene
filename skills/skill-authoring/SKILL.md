@@ -1,7 +1,7 @@
 ---
 name: skill-authoring
 description: "Use when writing, editing, or reviewing a skill's description, tags, structure, or size. Matches triggers to loading context."
-version: 1.1.2
+version: 1.1.3
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -67,8 +67,8 @@ did not already match.
   against CONTRIBUTING's range map, not against this file alone: a declared range
   reserves its whole span, so a neighbour's unused number is still taken. Check the
   map before allocating.
-- `references/` for entries the skill links (synced from docs/, never
-  hand-edited); runnable scripts stay checkout-resident.
+- `references/` for entries the skill links (copied into the bundle, never
+  hand-edited); runnable scripts stay with the project checkout.
 - related_skills lists the skills this one pairs with at load time.
 
 ## GC-54 — A rule that is not reachable from the always-loaded context is not a rule
@@ -93,7 +93,7 @@ When a rule replaces an earlier one, the earlier text goes in the same change. T
 
 The same obligation covers a copy that was never a replacement: guidance written twice in different words, in another skill, another section, or a reference. Keep one copy at its owner — the skill whose ID block covers it — and cross-reference it by ID elsewhere. Two copies look equally current, so a reader follows whichever they meet first, and a later correction lands in only one of them. Guidance means a rule, a procedure, an example, or a verification step; repeated vocabulary, a shared term, and a name repeated for clarity are not duplicates — they are the form a cross-reference takes.
 
-Detection is a review pass, not a gate: long duplicated lines surface with the command under Verification. Read them and decide. A gate on this would fire on legitimate cross-reference phrases, which is why the rule lives here rather than in `check-hygiene.sh`.
+Detection is a review pass, not a gate: long duplicated lines surface with the command under Verification. Read them and decide. A gate on this would fire on legitimate cross-reference phrases, which is why the rule lives here rather than in a check script.
 
 ## GC-59 — Split a skill body by load frequency, not by topic
 
@@ -104,14 +104,14 @@ Prose describes, examples get copied — usually without reading the rest. A ski
 - **The pointer stays hot.** A reference nobody is told to open is dead weight: the body keeps a routing line stating what the file holds and when to open it.
 - **Split evidence, never obligations.** GC-54's test decides — if a rule must be obeyed when its trigger fires, it belongs in the file loaded at that moment. A rule moved into a reference has been demoted to optional reading.
 - **Do not restate the budget.** Cite your repo's phase-cost measurement (`phases.py --phase N` in kernel-style; an equivalent token/line counter elsewhere); the signal of a good split is the hot file's cost dropping and the phase total dropping with it, because references are not in the phase lists.
-- **References are not hand-written.** They land as `docs/references/<name>.md` plus a `skills/references.manifest` line, so one canonical copy exists and install materializes it. Runnable scripts stay checkout-resident.
+- **References are not hand-written duplicates.** One canonical copy lives under `references/<name>.md` in this bundle and is loaded on demand; cross-reference it by name or rule ID elsewhere instead of restating it. Runnable scripts stay with the project checkout, not inside the skill bundle.
 
 ## Verification
 
 ```bash
 # run the project's check/lint gate over HEAD
 grep -nE "owns GC-" CONTRIBUTING.md                                       # the range map: allocate outside every declared span
-grep -h "^description:" skills/*/SKILL.md | awk '{ print length($0) }'  # descriptions stay one line
-awk 'length($0)>=80' skills/*/SKILL.md | sed 's/^ *//' | sort | uniq -d   # duplicated guidance to read
+grep -h "^description:" SKILL.md | awk '{ print length($0) }'  # descriptions stay one line
+awk 'length($0)>=80' SKILL.md references/*.md | sed 's/^ *//' | sort | uniq -d   # duplicated guidance to read
 # measure what a phase costs (the skill's own line/token count), from the source
 ```

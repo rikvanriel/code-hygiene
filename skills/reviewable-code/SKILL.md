@@ -1,7 +1,7 @@
 ---
 name: reviewable-code
 description: "Use when producing code, commits, plans, or reviews for humans. One install, all hygiene rules as references."
-version: 1.2.5
+version: 1.2.6
 author: code-hygiene contributors
 license: MIT
 platforms: [linux, macos, windows]
@@ -42,8 +42,6 @@ The index below lists one file per skill under `references/` (per section file f
 4. Cite rules by ID (GC-NN and friends) in your output when a finding or a fix depends on one — the IDs are stable across the bundle and the individual skills.
 
 ## Index — load on demand
-
-<!-- BEGIN GENERATED INDEX -->
 
 ### Phase: Discover / spec
 
@@ -144,6 +142,3 @@ The index below lists one file per skill under `references/` (per section file f
 | Load this reference | Why now |
 |---|---|
 | `references/skill-authoring.md` | writing, editing, or reviewing a skill file |
-
-
-<!-- END GENERATED INDEX -->
